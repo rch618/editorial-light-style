@@ -16,7 +16,7 @@ metadata:
   version: "2.3.1"
 ---
 
-# Editorial Light Style · 一图转「深青暖光纸纹杂志插画风」通用 Skill
+# Editorial Light Style · 青光纸画（一图转深青暖光棉纸杂志插画风）
 
 Upload **any single image** (a photograph, portrait, street scene, workspace, product, screenshot, or sketch) and transform it into a cohesive, refined **architectural-light editorial illustration** inspired by *The New Yorker* and *Monocle*:
 
