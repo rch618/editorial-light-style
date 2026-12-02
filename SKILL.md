@@ -2,48 +2,49 @@
 name: editorial-light-style
 description: >-
   Transform ANY single uploaded image (photo, portrait, product shot, scene,
-  screenshot, or rough sketch) into a cohesive, text-free, Hopper / New Yorker
-  minimalist architectural-light editorial illustration with fine dry-paper grain
-  (deep slate petrol-teal, warm sunlit ivory light shafts, and a bold muted
-  terracotta plane). Preserves natural subject posture without awkward head-turns
-  or photorealistic uncanny faces. Also supports text-to-cover creation and
-  optional person-free architectural scenes.
+  screenshot, or rough sketch) into a rich, text-free, New Yorker / Monocle
+  architectural-light editorial illustration with fine tactile paper grain
+  (deep slate petrol-teal shadows, warm sunlit ivory shafts, and restrained
+  muted terracotta accents). Preserves the source image's natural framing,
+  spatial depth, and human posture (no awkward forced head-turns, no pitch-black
+  blob silhouettes). Supports Codex CLI built-in image_gen (no API key), OpenAI
+  Images API, or native multimodal agent tools.
 license: CC-BY-NC-SA-4.0
 metadata:
   author: rch618
   repository: https://github.com/rch618/editorial-light-style
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
-# Editorial Light Style · 一图转「霍珀式极简建筑光影插画」通用 Skill
+# Editorial Light Style · 一图转「深青暖光纸纹杂志插画风」通用 Skill
 
-Upload **any single image** (a photograph, portrait, scene, workspace, product, sketch, or existing cover) and automatically distill it into a quiet, gallery-grade **minimalist architectural-light editorial illustration** in the lineage of **Edward Hopper × *The New Yorker* / *Monocle***:
+Upload **any single image** (a photograph, portrait, street scene, workspace, product, screenshot, or sketch) and transform it into a cohesive, refined **architectural-light editorial illustration** inspired by *The New Yorker* and *Monocle*:
 
-- **Not a Color Filter — Radical Geometric Distillation**: Strips away busy photo micro-details (mosaic tiles, cloth wrinkles, steel truss clutter, text signage, brand logos) and rebuilds the scene out of clean, flat-plane matte gouache & dry lithograph architecture.
-- **Monumental Space × Restrained Subject**: Pulls the camera back so the core subject sits gracefully at **20%–35%** scale inside calm, architectural negative space (**55%+** deep slate petrol-teal `#182830` / `#223843`).
-- **Light Shafts as Hero + Bold Terracotta Plane**: Re-sculpts the mood with **1–3 crisp warm sunlit ivory light shafts** (`#F3EAD8`) and anchors **one substantial muted terracotta plane** (`#C4553A`, ~5%–15% of canvas — a wall panel, doorway, curtain, awning, or hero furniture piece).
-- **Natural Pose · Editorial Face Abstraction (No Awkward Head-Turns, No Pitch-Black Mannequins)**: Preserves the subject's natural posture and facing direction from the uploaded image — softening faces through architectural pull-back + 2–3 calm matte light-and-shadow facial planes (zero photorealistic eyes/pores, zero forced twisting to face the wall, zero blacked-out blobs). Optionally supports `--no-person` for pure empty spaces.
+- **Rich Yet Restrained（简约但不简单）**: Preserves the uploaded image's authentic architectural depth, framing scale, and atmospheric richness while stripping out visual clutter, signage, text, and brand logos — never flattening the scene into an empty cartoon box.
+- **Locked Palette & Dry-Paper Grain**: Deep slate petrol-teal shadows (`#182830` / `#223843`), sweeping warm sunlit ivory light shafts (`#F3EAD8`), and restrained muted terracotta accents (`#C4553A`) applied organically to existing elements in the photo, unified by fine tactile paper grain.
+- **Natural Human Posture (Zero Forced Head-Turns, Zero Black Blob Heads)**: Keeps any person's **natural original posture, scale, and facing direction** from the source photo, rendering them in the same painterly, soft-shadowed editorial illustration medium (never twisting front-facing subjects to face a wall, never painting faces solid black, never leaving raw photorealistic skin texture).
+- **Strictly Zero Text & Zero Brand Logos**: Wipes all street signs, UI overlays, watermarks, and laptop/device logos cleanly blank.
 
 ---
 
 ## Core Modes
 
-### Mode 1 · One-Image Editorial Distillation（核心模式：上传任意一张图即可生成）
+### Mode 1 · One-Image Style Transfer（核心模式：上传任意一张图即可生成）
 1. **Analyze the uploaded image visually**:
-   - Identify the core story, natural subject posture/direction, key spatial planes, and 1–2 signature anchor objects.
-   - Discard visual noise: text, signage, brand logos, patterned wallpapers/tiles, cables, crowds, and photo micro-texture.
-   - Follow [references/restyle-guide.md](./references/restyle-guide.md) to translate portraits, streetscapes, products, or screenshots cleanly.
+   - Keep the real subject, spatial structure, natural camera distance, and natural human orientation.
+   - Strip 100% of text, signage, watermarks, brand logos, and distracting clutter.
+   - Follow [references/restyle-guide.md](./references/restyle-guide.md) for portrait, street, product, and screenshot handling.
 2. **Choose restyle mode**:
-   - `editorial` *(default — recommended)*: True Hopper / *New Yorker* architectural distillation — radical geometric simplification, camera pull-back for generous negative space, crisp diagonal ivory light beams, one bold terracotta architectural/furniture plane, and natural light-shadow facial abstraction (keeping original facing direction!).
-   - `faithful`: Closer framing and spatial fidelity to the original photo while still applying matte paper-grain simplification, zero text, and the locked three-color palette.
-   - `elevate`: Free creative architectural metaphor inspired by the uploaded image's theme.
-   - Optional flag `--no-person`: Remove people completely and render a quiet "after-hours" architectural still-life.
+   - `direct` *(default — recommended)*: Rich tactile *New Yorker* editorial restyle — preserves the source photo's architectural depth, rich atmospheric character, and natural human posture/direction while converting lighting, palette, and paper-grain medium to match [assets/style_anchor_main.png](./assets/style_anchor_main.png).
+   - `minimalist` *(optional)*: Edward Hopper radical geometric simplification — strips away wall patterns/micro-details and pulls the camera back for extreme negative space and a bold terracotta geometric plane.
+   - `elevate` *(optional)*: Extracts core symbolic motifs to compose a fresh spacious visual metaphor.
+   - Optional flag `--no-person`: Removes people cleanly for an empty architectural still-life.
 3. **Dual-Reference Inputs**:
-   - **Image 1 (Content & Posture Source)**: The user's uploaded image.
-   - **Image 2 (Style, Grain & Palette Anchor ONLY)**: [assets/style_anchor_main.png](./assets/style_anchor_main.png) (or [assets/style_anchor_curtain.png](./assets/style_anchor_curtain.png) for curtain-split compositions). Never leak unrelated anchor objects (arches, dome lamp, steps, right-edge wall) into Image 1's scene.
+   - **Image 1 (Content, Framing & Posture Source)**: The user's uploaded image.
+   - **Image 2 (Style, Grain & Palette Anchor ONLY)**: [assets/style_anchor_main.png](./assets/style_anchor_main.png) (or [assets/style_anchor_curtain.png](./assets/style_anchor_curtain.png)). Never copy unrelated anchor geometry (arches, dome lamp, auditorium steps, right-edge red wall) into Image 1's scene.
 
 ### Mode 2 · Concept-to-Image（纯文字主题直出）
-When no input image is provided, craft one unified minimalist architectural light metaphor following [references/visual-dna.md](./references/visual-dna.md) and pass [assets/style_anchor_main.png](./assets/style_anchor_main.png) as the style anchor.
+When no input image is provided, craft a unified architectural light composition following [references/visual-dna.md](./references/visual-dna.md) with [assets/style_anchor_main.png](./assets/style_anchor_main.png) as style anchor.
 
 ---
 
@@ -56,34 +57,30 @@ Run [scripts/stylize.py](./scripts/stylize.py) (auto-discovers `codex` on macOS,
 # 0. Verify environment and bundled anchors
 python scripts/stylize.py --self-check
 
-# 1. Transform ANY uploaded image (default: editorial mode, auto ratio, medium effort)
+# 1. Transform ANY uploaded image (default: direct mode, auto ratio, medium effort)
 python scripts/stylize.py \
   --input "/path/to/user_image.jpg" \
   --ratio 5:2
 
-# 2. Pure architectural empty scene (remove people, keep space & objects)
+# 2. Optional: Hopper ultra-minimalist geometric pull-back mode
 python scripts/stylize.py \
-  --input "/path/to/portrait_in_room.jpg" \
+  --input "/path/to/user_image.jpg" \
+  --mode minimalist \
+  --ratio 5:2
+
+# 3. Optional: empty scene without people
+python scripts/stylize.py \
+  --input "/path/to/photo.jpg" \
   --no-person \
-  --ratio 5:2
-
-# 3. Closer framing mode with custom direction note
-python scripts/stylize.py \
-  --input "/path/to/user_image.jpg" \
-  --mode faithful \
-  --ratio 16:9 \
-  --note "Make the storefront awning muted terracotta and cast two crisp diagonal shafts across the street"
+  --ratio 16:9
 ```
 
 Supported `--ratio` presets:
-- `auto` *(default)* — picks the closest clean ratio to the input image (`5:2`, `16:9`, `3:2`, `1:1`, or `2:3`)
-- `5:2` / `x` — X Article banner (`1535×614`, calm dark bottom-left safe zone for `𝕏 文章`)
-- `wechat` / `2.35:1` — WeChat Official Account header (`1536×654`)
-- `16:9` — Widescreen header (`1536×864`)
-- `3:2` / `full` — Full landscape master (`1536×1024`)
-- `1:1` — Square (`1024×1024`) · `2:3` / `portrait` — Vertical poster (`1024×1536`)
+- `auto` *(default)* — matches input aspect ratio (`5:2`, `16:9`, `3:2`, `1:1`, or `2:3`)
+- `5:2` / `x` — X Article banner (`1535×614`, anti-fisheye reframing + dark bottom-left safe zone)
+- `wechat` / `2.35:1` — WeChat header (`1536×654`) · `16:9` (`1536×864`) · `3:2` / `full` (`1536×1024`) · `1:1` (`1024×1024`) · `2:3` / `portrait` (`1024×1536`)
 
-Speed/quality flag: `--effort low|medium|high` (default `medium`, ~2–3× faster than `xhigh`).
+Reliability & speed flags: `--effort low|medium|high` (default `medium`), `--timeout 240`, `--retries 1`.
 
 ### Path B · OpenAI Images API（无 Codex CLI 时的通用 API 模式）
 ```bash
@@ -98,11 +95,11 @@ Load **both** the user's image and [assets/style_anchor_main.png](./assets/style
 ## Mandatory Visual Quality Gate（交付前必检 5 项）
 
 Inspect the final image visually before delivery:
-1. **Zero Text & Zero Brand Logos**: Screens, laptop lids, storefronts, and signs are 100% blank.
-2. **True Geometric Minimalism (Not a Photo Filter)**: Busy tiles, trusses, cloth wrinkles, and clutter are simplified into clean flat matte gouache/lithograph planes with uniform fine paper grain.
-3. **Natural Posture & Tactful Face Abstraction**: Original human orientation feels natural (no forced twisting to face the wall, no pitch-black blob head, no uncanny photorealistic face).
-4. **Bold Light Shafts & Substantial Terracotta Plane**: 1–3 crisp warm sunlit ivory shafts shape the space, and muted terracotta appears as one intentional architectural/furniture plane (5%–15% of frame), never an invisible speck.
-5. **Clean Framing & Safe Zone**: Unclipped key anchors; for `5:2` X Article banners, calm dark slate-teal bottom-left corner and zero fish-eye distortion.
+1. **Zero Text & Zero Brand Logos**: Signage, screens, paper, and laptop lids are 100% blank.
+2. **Natural Posture & Painterly Face Integration**: Human subjects keep their natural original facing direction (zero awkward head-turns, zero pitch-black mannequin heads), integrated seamlessly with soft painterly chiaroscuro shading and paper grain.
+3. **Rich Depth Without Clutter**: Preserves atmospheric architecture, subtle texture, and depth while staying firmly in the locked deep slate petrol-teal + warm sunlit ivory + restrained muted terracotta palette.
+4. **Zero Anchor Leakage**: No copied arches, dome lamps, auditorium stairs, or artificial right-edge red walls from the anchor image.
+5. **Clean Framing & Safe Zone**: Zero fish-eye shrinking on wide crops; calm dark slate-teal bottom-left corner for `5:2` X Article badges.
 
 ---
 
