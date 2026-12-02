@@ -1,14 +1,31 @@
 # Editorial Light Style · 一图转「深青暖光纸纹杂志插画风」通用 Agent Skill
 
-[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![Version: 2.3.1](https://img.shields.io/badge/Version-v2.3.1-223843.svg)](https://github.com/rch618/editorial-light-style)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-C4553A.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![Agents: Codex · Antigravity · Claude Code · Cursor](https://img.shields.io/badge/Agents-Codex%20%7C%20Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor-182830.svg)](#快速安装)
 
-> **只需要上传任意一张图片**（照片、人像、封面、桌面静物、截图或草图），即可一键转绘为克制高级、层次丰富的 **《纽约客 / Monocle》建筑光影与细纸纹杂志插画**——保留原图的建筑纵深、环境层次与人物自然朝向（绝不强行扭头、不画黑头假人、不删成空荡荡的扁平色块），用深石油青 `#182830` + 暖象牙斜射光柱 `#F3EAD8` + 克制陶土红 `#C4553A` 与细腻干纸纹统一整幅质感，**严格零文字、无品牌商标**。
+> **只需要上传任意一张图片**（照片、人像、美食静物、产品微距、建筑风景、纯黑白老照或草图），即可一键转绘为克制高级、层次丰富的 **《纽约客 / Monocle》建筑光影与细棉纸纹杂志插画**——保留原图的建筑纵深、环境层次与人物自然朝向（绝不强行扭头、不画黑头假人），用深石油青 `#182830` + 暖象牙丁达尔斜射光 `#F3EAD8` + 克制陶土红 `#C4553A` 与细腻干纸纹统一整幅质感，**严格零文字、无品牌商标**。
+
+```bash
+# 一行命令安装（支持 Antigravity / OpenAI Codex / Claude Code / Cursor）
+npx skills add rch618/editorial-light-style
+```
 
 ![Main Style Anchor](./assets/style_anchor_main.png)
 
 ---
 
-## 视觉效果一览
+## 实拍原图 → 一键转绘前后对比（Before → After）
+
+### 1. 风景、古典建筑与真实人像
+![Before After Scenes](./assets/showcase_examples/before_after_scenes.jpg)
+
+### 2. 白底压暗、大字几何重绘与纯黑白重着色
+![Before After Hard Cases](./assets/showcase_examples/before_after_hardcases.jpg)
+
+---
+
+## 风格母版与纯文字意象示例
 
 | 主锚图 · 建筑光影纵深 | 副锚图 · 一幕之隔反差 |
 | --- | --- |
@@ -20,10 +37,11 @@
 
 ---
 
-## 核心特性
+## 核心特性（`v2.3.1` 封板）
 
-- **高阶典藏纸纹质感 · 全题材通用（v2.3 精修底座）**：完整保留原图的空间纵深、建筑骨架与主体层次，以**高克重棉质版画纸肌理、木纹/陶瓷/织物/毛发/雪景的侧光微触感与柔和丁达尔暖光**重塑全图；已实测覆盖**城市街景、正脸人像、纯白俯拍美食静物（自动将惨白桌面压暗成深石油青底并保持食物暖金食欲）、雪山自然风光、宠物特写与复古器物**，自动剥离杂乱文字、表盘刻度、背景杂海报与硬件 LOGO。
-- **人脸与环境 100% 笔触统一（不扭头、不黑头、不留照片级油光脸）**：保留原图人物的自然原始朝向与景别，把肤质、发丝与五官统一收进 3–4 层哑光干粉彩/水粉明暗色块与同款纸纹颗粒里，连直视镜头的正面人像也能自然融入插画；需要纯空镜时可加 `--no-person`。
+- **高阶典藏纸纹质感 · 全题材通用**：完整保留原图的空间纵深、建筑骨架与主体层次，以**高克重棉质版画纸肌理、材质侧光微触感与柔和丝绒丁达尔暖光**重塑全图；已实测覆盖**海岸风景、古典建筑、城市街景、正脸人像、纯白俯拍美食静物、浅底文字产品微距、宠物特写与纯黑白演出现场**。
+- **亮底压暗 + 大字无痕几何重绘（`v2.3.1`）**：遇到惨白大理石桌面或浅色棚拍底，自动压暗成深石油青底并保持食物暖金食欲；彻底剥离招牌、钟面数字、拉丁铭文与硬件 LOGO，对主视觉产品标签或杂志封面上的大号印刷字，自动重绘为**平衡无字的三色几何色块**，告别“抹字后留一块空白贴纸”的违和感。
+- **人脸与环境 100% 笔触统一（不扭头、不黑头、不留油光照片脸）**：保留原图人物的自然原始朝向与景别，把肤质、发丝与五官统一收进 3–4 层哑光干粉彩/水粉明暗色块与同款纸纹颗粒里；需要纯空镜时可加 `--no-person`。
 - **三种模式按需切换**：
   - `direct`（默认推荐）：丰富纸纹光影转绘（保层次、保景别、自然朝向不扭头）；
   - `minimalist`（可选）：霍珀式极简大减法与拉远留白风；
@@ -64,7 +82,7 @@ git clone https://github.com/rch618/editorial-light-style.git ~/.agents/skills/e
 
 装好 Skill 后，直接在 Antigravity / Codex / Claude Code 对话框里**上传任意一张图片**并说：
 
-> “用 `editorial-light-style` 把这张图转成这种风格”
+> “用 `editorial-light-style` 把这张图转成这种风格”  
 > “把这张图按 `editorial-light-style` 转成 X 文章 `5:2` 封面”
 
 ### 2. 命令行脚本调用（`scripts/stylize.py`）
@@ -107,7 +125,7 @@ editorial-light-style/
 ├── assets/
 │   ├── style_anchor_main.png    # 主风格锚图（锁色盘、光影与细纸纹肌理）
 │   ├── style_anchor_curtain.png # 副锚图（侧幕反差构图参考）
-│   └── showcase_examples/       # 风格演示图
+│   └── showcase_examples/       # 风格演示图与 Before → After 对比展板
 ├── references/
 │   ├── visual-dna.md            # 精确色值、质感规范与多平台比例安全区
 │   └── restyle-guide.md         # 各类上传图（照片/人像/静物/截图/草图）转绘手册
@@ -129,6 +147,6 @@ editorial-light-style/
 | **修改、更新与二次分发** | **必须开源并署名出处** — 任何更新、修改或衍生版本均必须署名原作者 **`rch618`**、附带本仓库地址 `https://github.com/rch618/editorial-light-style`，并以相同的 **CC BY-NC-SA 4.0** 协议公开开源。 |
 | **商业使用** | **需要商业许可** — 任何商业用途（企业/机构商用、商业客户交付、付费产品/SaaS 集成、卖课打包等）均需提前联系作者获取书面商业授权（请在本仓库提交 Issue 联系）。 |
 
----
+*注：演示对比图中的测试源照片均来自公开免费图库（Unsplash / Wikimedia Commons），仅用于展示本 Skill 的风格转绘效果。*
 
 *Created & curated by [rch618](https://github.com/rch618).*
