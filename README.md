@@ -1,4 +1,4 @@
-# Editorial Light Style · 青光纸画
+# Editorial Light Style · 青曦纸画
 
 > **Universal One-Image Agent Skill** — Transform any single uploaded image into a *New Yorker* / *Monocle* architectural-light editorial illustration with deep petrol-teal shadows, velvety warm sunlit ivory Tyndall beams, restrained terracotta accents, and fine archival cotton-paper grain.
 
@@ -6,7 +6,7 @@
   <strong>English</strong> · <a href="./README_CN.md">简体中文</a>
 </p>
 
-[![Version: 2.3.1](https://img.shields.io/badge/Version-v2.3.1-223843.svg)](https://github.com/rch618/editorial-light-style)
+[![Version: 2.3.2](https://img.shields.io/badge/Version-v2.3.2-223843.svg)](https://github.com/rch618/editorial-light-style)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-C4553A.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Agents: Codex · Antigravity · Claude Code · Cursor](https://img.shields.io/badge/Agents-Codex%20%7C%20Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor-182830.svg)](#quick-install)
 
@@ -43,9 +43,9 @@ npx skills add rch618/editorial-light-style
 
 ---
 
-## Key Features (`v2.3.1`)
+## Key Features (`v2.3.2`)
 
-- **Archival Cotton-Paper Grain & Velvety Tyndall Light**: Preserves the uploaded image's authentic spatial depth, architectural character, and framing tension while unifying every surface in heavy archival cotton-rag paper tooth, fine dry-lithograph grain, deep slate petrol-teal shadows (`#182830`/`#223843`), warm sunlit ivory light shafts (`#F3EAD8`), and one restrained muted terracotta accent (`#C4553A`).
+- **Archival Cotton-Paper Grain & Adaptive Multi-Direction Tyndall Light (`v2.3.2`)**: Preserves the uploaded image's authentic spatial depth, architectural character, and framing tension while unifying every surface in heavy archival cotton-rag paper tooth, fine dry-lithograph grain, deep slate petrol-teal shadows (`#182830`/`#223843`), warm sunlit ivory light shafts (`#F3EAD8`), and one restrained muted terracotta accent (`#C4553A`). Supports **adaptive & controllable lighting direction (`--light auto|left|right|top|back`)** so beams follow each photo's natural light source (upper-left, overhead central, back-lit, or upper-right) rather than repeating one fixed corner angle.
 - **Bright-Ground Conversion & Text-Free Geometric Label Redesign (`v2.3.1`)**: Decisively transforms bright white marble tabletops or pale studio backdrops into deep matte petrol-teal while keeping edible food warm, golden, and appetizing. Strips 100% of street signs, clock numerals, Latin mottoes, and brand logos — and replaces wiped hero product/magazine typography with a balanced, text-free modernist geometric color-block panel instead of an awkward empty blank patch.
 - **Natural Human Posture & Cohesive Matte-Painted Faces**: Always preserves every person's original facing direction and natural framing (zero forced head-turns, zero pitch-black mannequin blobs), unifying skin, hair, and features into 3–4 calm matte dry-pastel/gouache planes with continuous paper grain. Add `--no-person` for pure empty architecture.
 - **Three Flexible Modes**:
@@ -104,16 +104,23 @@ python scripts/stylize.py \
   --input "./my_photo.jpg" \
   --out-dir "./output" \
   --ratio 5:2 \
+  --light auto \
   --effort medium
 
-# 3. Elevate mode + custom direction note
+# 3. Control Tyndall light direction explicitly (left / right / top / back)
+python scripts/stylize.py \
+  --input "./my_photo.jpg" \
+  --ratio 3:2 \
+  --light top
+
+# 4. Elevate mode + custom direction note
 python scripts/stylize.py \
   --input "./my_photo.jpg" \
   --mode elevate \
   --ratio 16:9 \
   --note "Keep the desk lamp on the left and open the right side into warm architectural light beams"
 
-# 4. OpenAI Images API backend (when Codex CLI is unavailable; requires OPENAI_API_KEY)
+# 5. OpenAI Images API backend (when Codex CLI is unavailable; requires OPENAI_API_KEY)
 python scripts/stylize.py \
   --backend openai \
   --input "./my_photo.jpg" \

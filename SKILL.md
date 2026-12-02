@@ -13,10 +13,10 @@ license: CC-BY-NC-SA-4.0
 metadata:
   author: rch618
   repository: https://github.com/rch618/editorial-light-style
-  version: "2.3.1"
+  version: "2.3.2"
 ---
 
-# Editorial Light Style · 青光纸画（一图转深青暖光棉纸杂志插画风）
+# Editorial Light Style · 青曦纸画（一图转深青暖光棉纸杂志插画风）
 
 Upload **any single image** (a photograph, portrait, street scene, workspace, product, screenshot, or sketch) and transform it into a cohesive, refined **architectural-light editorial illustration** inspired by *The New Yorker* and *Monocle*:
 
@@ -80,7 +80,7 @@ Supported `--ratio` presets:
 - `5:2` / `x` — X Article banner (`1535×614`, anti-fisheye reframing + dark bottom-left safe zone)
 - `wechat` / `2.35:1` — WeChat header (`1536×654`) · `16:9` (`1536×864`) · `3:2` / `full` (`1536×1024`) · `1:1` (`1024×1024`) · `2:3` / `portrait` (`1024×1536`)
 
-Reliability & speed flags: `--effort low|medium|high` (default `medium`), `--timeout 240`, `--retries 1`.
+Reliability, lighting & speed flags: `--light auto|left|right|top|back` (default `auto`, adapts Tyndall beam angle to Image 1 instead of mechanically copying the anchor's upper-right diagonal), `--effort low|medium|high` (default `medium`), `--timeout 240`, `--retries 1`.
 
 ### Path B · OpenAI Images API（无 Codex CLI 时的通用 API 模式）
 ```bash

@@ -1,4 +1,4 @@
-# 青光纸画 · Editorial Light Style
+# 青曦纸画 · Editorial Light Style
 
 > **一图转「深青暖光棉纸杂志插画风」通用 Agent Skill** — 只需要上传任意一张图片，即可一键转绘为克制高级、层次丰富的《纽约客 / Monocle》建筑光影与细棉纸纹杂志插画。
 
@@ -6,7 +6,7 @@
   <a href="./README.md">English</a> · <strong>简体中文</strong>
 </p>
 
-[![Version: 2.3.1](https://img.shields.io/badge/Version-v2.3.1-223843.svg)](https://github.com/rch618/editorial-light-style)
+[![Version: 2.3.2](https://img.shields.io/badge/Version-v2.3.2-223843.svg)](https://github.com/rch618/editorial-light-style)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-C4553A.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Agents: Codex · Antigravity · Claude Code · Cursor](https://img.shields.io/badge/Agents-Codex%20%7C%20Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor-182830.svg)](#快速安装)
 
@@ -43,9 +43,9 @@ npx skills add rch618/editorial-light-style
 
 ---
 
-## 核心特性（`v2.3.1` 封板）
+## 核心特性（`v2.3.2` 封板）
 
-- **高阶典藏棉纸质感 · 丝绒丁达尔光影**：完整保留原图的空间纵深、建筑骨架与主体张力，以**高克重棉质版画纸肌理、材质侧光微触感与柔和丝绒丁达尔暖光**重塑全图；已实测覆盖**海岸风景、古典建筑、城市街景、正脸人像、纯白俯拍美食静物、浅底文字产品微距、宠物特写与纯黑白演出现场**。
+- **高阶典藏棉纸质感 · 多向自适应丁达尔光影（`v2.3.2`）**：完整保留原图的空间纵深、建筑骨架与主体张力，以**高克重棉质版画纸肌理、材质侧光微触感与柔和丝绒丁达尔暖光**重塑全图；新增**自适应与定向控光开关（`--light auto|left|right|top|back`）**，默认顺应原图自然光源自动选光向（左上斜光、正顶中轴垂光、逆光晚霞或右上斜光），彻底告别机械重复单一角度。
 - **亮底压暗 + 大字无痕几何重绘（`v2.3.1`）**：遇到惨白大理石桌面或浅色棚拍底，自动压暗成深石油青底并保持食物暖金食欲；彻底剥离招牌、钟面数字、拉丁铭文与硬件 LOGO，对主视觉产品标签或杂志封面上的大号印刷字，自动重绘为**平衡无字的三色几何色块**，告别“抹字后留一块空白贴纸”的违和感。
 - **人脸与环境 100% 笔触统一（不扭头、不黑头、不留油光照片脸）**：保留原图人物的自然原始朝向与景别，把肤质、发丝与五官统一收进 3–4 层哑光干粉彩/水粉明暗色块与同款纸纹颗粒里；需要纯空镜时可加 `--no-person`。
 - **三种模式按需切换**：
@@ -88,8 +88,8 @@ git clone https://github.com/rch618/editorial-light-style.git ~/.agents/skills/e
 
 装好 Skill 后，直接在 Antigravity / Codex / Claude Code 对话框里**上传任意一张图片**并说：
 
-> “用青光纸画（`editorial-light-style`）把这张图转绘一下”  
-> “把这张图按青光纸画风格转成 X 文章 `5:2` 封面”
+> “用青曦纸画（`editorial-light-style`）把这张图转绘一下”  
+> “把这张图按青曦纸画风格转成 X 文章 `5:2` 封面，暖光从左上角打过来”
 
 ### 2. 命令行脚本调用（`scripts/stylize.py`）
 
@@ -99,21 +99,28 @@ git clone https://github.com/rch618/editorial-light-style.git ~/.agents/skills/e
 # 1. 检查本机 Codex CLI / 锚图 / Pillow 环境
 python scripts/stylize.py --self-check
 
-# 2. 上传任意一张图，默认走本机 Codex CLI 内置 image_gen（免 API Key，默认 --effort medium 提速约 2-3 倍）
+# 2. 上传任意一张图，默认走本机 Codex CLI 内置 image_gen（免 API Key，自动适配原图光向）
 python scripts/stylize.py \
   --input "./my_photo.jpg" \
   --out-dir "./output" \
   --ratio 5:2 \
+  --light auto \
   --effort medium
 
-# 3. 意象升华模式 + 自定义微调提示
+# 3. 精准指定丁达尔光向（left 左上 / right 右上 / top 正顶垂落 / back 逆光）
+python scripts/stylize.py \
+  --input "./my_photo.jpg" \
+  --ratio 3:2 \
+  --light top
+
+# 4. 意象升华模式 + 自定义微调提示
 python scripts/stylize.py \
   --input "./my_photo.jpg" \
   --mode elevate \
   --ratio 16:9 \
   --note "保留左侧台灯，把右侧打开成温暖的建筑光柱"
 
-# 4. 无 Codex CLI 时，切换 OpenAI Images API（需先配置 OPENAI_API_KEY）
+# 5. 无 Codex CLI 时，切换 OpenAI Images API（需先配置 OPENAI_API_KEY）
 python scripts/stylize.py \
   --backend openai \
   --input "./my_photo.jpg" \
@@ -155,6 +162,6 @@ editorial-light-style/
 | **修改、更新与二次分发** | **必须开源并署名出处** — 任何更新、修改或衍生版本均必须署名原作者 **`rch618`**、附带本仓库地址 `https://github.com/rch618/editorial-light-style`，并以相同的 **CC BY-NC-SA 4.0** 协议公开开源。 |
 | **商业使用** | **需要商业许可** — 任何商业用途（企业/机构商用、商业客户交付、付费产品/SaaS 集成、卖课打包等）均需提前联系作者获取书面商业授权（请在本仓库提交 Issue 联系）。 |
 
-*注：演示对比图中的测试源照片均来自公开免费图库（Unsplash / Wikimedia Commons），仅用于展示「青光纸画」风格转绘效果。*
+*注：演示对比图中的测试源照片均来自公开免费图库（Unsplash / Wikimedia Commons），仅用于展示「青曦纸画」风格转绘效果。*
 
 *Created & curated by [rch618](https://github.com/rch618).*

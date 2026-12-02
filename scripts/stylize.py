@@ -116,6 +116,7 @@ def build_prompt(
     input_image: Path | None,
     anchor_path: Path,
     mode: str,
+    light: str,
     no_person: bool,
     note: str | None,
     concept: str | None,
@@ -132,6 +133,31 @@ def build_prompt(
     input_aspect = get_image_aspect(input_image) if input_image else None
     wide_expansion = bool(input_aspect and (target_aspect / input_aspect >= 1.4))
 
+    light_rules = {
+        "auto": (
+            "**ADAPTIVE LIGHT DIRECTION**: Do NOT mechanically copy Image 2's top-right-to-bottom-left beam angle onto every scene — "
+            "adapt the velvety warm ivory Tyndall light direction organically to Image 1's real light source and composition "
+            "(upper-left to lower-right when windows/highlights sit on the left, gentle vertical/overhead clerestory beams under tall vaults or skylights, "
+            "luminous back-lit/horizon glow on open twilight scenes, or upper-right when natural)."
+        ),
+        "left": (
+            "**LIGHT DIRECTION (`--light left`)**: Sweep the velvety warm sunlit ivory Tyndall light shaft(s) naturally from the **upper-left toward the lower-right** "
+            "(explicitly NOT from the upper-right like Image 2)."
+        ),
+        "right": (
+            "**LIGHT DIRECTION (`--light right`)**: Sweep the velvety warm sunlit ivory Tyndall light shaft(s) naturally from the **upper-right toward the lower-left**."
+        ),
+        "top": (
+            "**LIGHT DIRECTION (`--light top`)**: Descend velvety warm sunlit ivory Tyndall light shaft(s) **gracefully from directly overhead / high skylight** "
+            "into the heart of the scene (explicitly NOT a steep right-corner diagonal like Image 2)."
+        ),
+        "back": (
+            "**LIGHT DIRECTION (`--light back`)**: Use luminous **warm sunlit ivory backlighting / horizon halo glow** with gentle rim-lit Tyndall rays spilling forward "
+            "(explicitly NOT a top-right corner diagonal like Image 2)."
+        ),
+    }
+    light_clause = light_rules.get(light, light_rules["auto"])
+
     if input_image is not None:
         if mode == "direct":
             mode_instruction = (
@@ -145,7 +171,8 @@ def build_prompt(
                 "deep slate petrol-teal shadow surfaces (`#182830`/`#223843`), and restrained muted terracotta-rust accents (`#C4553A`). "
                 "**BRIGHT-GROUND / FLAT-LAY CONVERSION**: If Image 1 has a bright white background or white tabletop (such as overhead food, product flat-lays, or bright white rooms), decisively transform that bright neutral surface into deep matte slate petrol-teal (`#182830`/`#223843`) with dramatic raking warm ivory light beams so the image never looks like a pale washed-out photo filter — while keeping edible food warm, golden, ivory, ochre, and appetizing (NEVER tint food greenish-blue!). "
                 "**STRICT ANTI-LEAKAGE**: NEVER copy Image 2's curved ceiling arches, hanging dome lamp, auditorium steps, or artificial right-edge red wall into Image 1's scene — "
-                "apply the muted terracotta accent organically to ONE existing element inside Image 1 (e.g. an awning, drapery, pillow, window frame, radio casing, smokestack, berry accent, or wooden ledge)."
+                "apply the muted terracotta accent organically to ONE existing element inside Image 1 (e.g. an awning, drapery, pillow, window frame, radio casing, smokestack, berry accent, or wooden ledge). "
+                f"{light_clause}"
             )
         elif mode == "minimalist":
             mode_instruction = (
@@ -339,6 +366,12 @@ def main() -> int:
         default="direct",
         help="Style transfer mode: direct (default rich editorial texture & natural framing), minimalist (Hopper pull-back geometric), elevate (free metaphor)",
     )
+    parser.add_argument(
+        "--light",
+        choices=["auto", "left", "right", "top", "back"],
+        default="auto",
+        help="Tyndall light direction: auto (follows source image light/composition), left, right, top (overhead), or back (back-lit/horizon)",
+    )
     parser.add_argument("--no-person", action="store_true", help="Omit human figures completely for a pure empty architectural scene")
     parser.add_argument("--anchor", choices=sorted(ANCHORS.keys()), default="main", help="Bundled style anchor")
     parser.add_argument(
@@ -366,7 +399,7 @@ def main() -> int:
     if args.self_check:
         report = {
             "skill_root": str(SKILL_ROOT),
-            "version": "2.3.1",
+            "version": "2.3.2",
             "platform": platform.system(),
             "codex_exe": str(codex_exe) if codex_exe else None,
             "openai_api_key_set": bool(os.environ.get("OPENAI_API_KEY")),
@@ -400,6 +433,7 @@ def main() -> int:
         input_image=input_image,
         anchor_path=anchor_path,
         mode=args.mode,
+        light=args.light,
         no_person=args.no_person,
         note=args.note,
         concept=args.concept,
