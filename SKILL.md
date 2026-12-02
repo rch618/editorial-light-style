@@ -2,112 +2,107 @@
 name: editorial-light-style
 description: >-
   Transform ANY single uploaded image (photo, portrait, product shot, scene,
-  screenshot, or rough sketch) into a cohesive, text-free, face-free editorial
-  architectural-light illustration with fine paper grain (deep slate petrol-teal,
-  warm sunlit ivory, and muted terracotta accent — New Yorker / Monocle feature
-  header aesthetic). Also supports text-to-cover creation. Works natively with
-  OpenAI Codex CLI built-in image_gen (no API key needed), OpenAI Images API,
-  or any multimodal agent image-generation tool.
+  screenshot, or rough sketch) into a cohesive, text-free, Hopper / New Yorker
+  minimalist architectural-light editorial illustration with fine dry-paper grain
+  (deep slate petrol-teal, warm sunlit ivory light shafts, and a bold muted
+  terracotta plane). Preserves natural subject posture without awkward head-turns
+  or photorealistic uncanny faces. Also supports text-to-cover creation and
+  optional person-free architectural scenes.
 license: CC-BY-NC-SA-4.0
 metadata:
   author: rch618
   repository: https://github.com/rch618/editorial-light-style
-  version: "1.1.0"
+  version: "2.0.0"
 ---
 
-# Editorial Light Style · 一图转「无字建筑光影杂志风」通用 Skill
+# Editorial Light Style · 一图转「霍珀式极简建筑光影插画」通用 Skill
 
-Upload **any single image** (a photograph, scene, workspace, portrait, product, sketch, or existing cover) and automatically transform it into a cohesive, understated **architectural-light editorial illustration** inspired by *The New Yorker* and *Monocle* feature headers:
+Upload **any single image** (a photograph, portrait, scene, workspace, product, sketch, or existing cover) and automatically distill it into a quiet, gallery-grade **minimalist architectural-light editorial illustration** in the lineage of **Edward Hopper × *The New Yorker* / *Monocle***:
 
-- **Signature Palette**: Deep slate petrol-teal (`#182830` / `#223843`) + warm sunlit ivory (`#F3EAD8`) + muted terracotta accent (`#C4553A`)
-- **Signature Texture**: Fine tactile paper grain with poetic geometric shafts of light
-- **Restraint Rules**: Strictly **zero text / zero brand logos** anywhere, **zero close-up faces** (human subjects are naturally reframed from a calm back-view or three-quarter rear angle — never blacked-out mannequin heads), and **zero anchor-element leakage** (apply the terracotta accent organically to one existing surface/object in the user's photo rather than copying the anchor's arches or right-edge red wall)
+- **Not a Color Filter — Radical Geometric Distillation**: Strips away busy photo micro-details (mosaic tiles, cloth wrinkles, steel truss clutter, text signage, brand logos) and rebuilds the scene out of clean, flat-plane matte gouache & dry lithograph architecture.
+- **Monumental Space × Restrained Subject**: Pulls the camera back so the core subject sits gracefully at **20%–35%** scale inside calm, architectural negative space (**55%+** deep slate petrol-teal `#182830` / `#223843`).
+- **Light Shafts as Hero + Bold Terracotta Plane**: Re-sculpts the mood with **1–3 crisp warm sunlit ivory light shafts** (`#F3EAD8`) and anchors **one substantial muted terracotta plane** (`#C4553A`, ~5%–15% of canvas — a wall panel, doorway, curtain, awning, or hero furniture piece).
+- **Natural Pose · Editorial Face Abstraction (No Awkward Head-Turns, No Pitch-Black Mannequins)**: Preserves the subject's natural posture and facing direction from the uploaded image — softening faces through architectural pull-back + 2–3 calm matte light-and-shadow facial planes (zero photorealistic eyes/pores, zero forced twisting to face the wall, zero blacked-out blobs). Optionally supports `--no-person` for pure empty spaces.
 
 ---
 
 ## Core Modes
 
-### Mode 1 · One-Image Style Transfer（核心模式：上传任意一张图即可生成）
-When the user uploads or points to **any image**:
-1. **Analyze the uploaded image** (read it visually first):
-   - Identify the **core subject, spatial layout, key focal objects, and emotional direction** (left-to-right flow, foreground vs. background depth).
-   - Strip away messy clutter, UI overlays, watermarks, captions, and visual noise.
-   - Follow [references/restyle-guide.md](./references/restyle-guide.md) to translate portraits, scenes, products, or screenshots cleanly without close-up faces or stray text.
-2. **Choose the restyle strength** (default: **Direct Restyle**):
-   - `direct` *(default)*: Preserve the uploaded image's main subject layout and spatial structure while completely transforming its medium, lighting, texture, and palette to match [assets/style_anchor_main.png](./assets/style_anchor_main.png).
-   - `elevate` *(when the user asks for more creative metaphor / cover redesign)*: Extract only the core symbolic elements from the uploaded image and rebuild them into a spacious architectural light composition.
-3. **Generate using Dual-Reference Inputs**:
-   - **Image 1 (Content / Structure Source)**: The user's uploaded image.
-   - **Image 2 (Style, Grain & Palette Anchor ONLY)**: [assets/style_anchor_main.png](./assets/style_anchor_main.png) (or [assets/style_anchor_curtain.png](./assets/style_anchor_curtain.png) when a dramatic curtain/wall contrast split fits better).
+### Mode 1 · One-Image Editorial Distillation（核心模式：上传任意一张图即可生成）
+1. **Analyze the uploaded image visually**:
+   - Identify the core story, natural subject posture/direction, key spatial planes, and 1–2 signature anchor objects.
+   - Discard visual noise: text, signage, brand logos, patterned wallpapers/tiles, cables, crowds, and photo micro-texture.
+   - Follow [references/restyle-guide.md](./references/restyle-guide.md) to translate portraits, streetscapes, products, or screenshots cleanly.
+2. **Choose restyle mode**:
+   - `editorial` *(default — recommended)*: True Hopper / *New Yorker* architectural distillation — radical geometric simplification, camera pull-back for generous negative space, crisp diagonal ivory light beams, one bold terracotta architectural/furniture plane, and natural light-shadow facial abstraction (keeping original facing direction!).
+   - `faithful`: Closer framing and spatial fidelity to the original photo while still applying matte paper-grain simplification, zero text, and the locked three-color palette.
+   - `elevate`: Free creative architectural metaphor inspired by the uploaded image's theme.
+   - Optional flag `--no-person`: Remove people completely and render a quiet "after-hours" architectural still-life.
+3. **Dual-Reference Inputs**:
+   - **Image 1 (Content & Posture Source)**: The user's uploaded image.
+   - **Image 2 (Style, Grain & Palette Anchor ONLY)**: [assets/style_anchor_main.png](./assets/style_anchor_main.png) (or [assets/style_anchor_curtain.png](./assets/style_anchor_curtain.png) for curtain-split compositions). Never leak unrelated anchor objects (arches, dome lamp, steps, right-edge wall) into Image 1's scene.
 
 ### Mode 2 · Concept-to-Image（纯文字主题直出）
-When the user provides only an article title, paragraph, or theme with no input image, craft one unified architectural light metaphor following [references/visual-dna.md](./references/visual-dna.md) and pass [assets/style_anchor_main.png](./assets/style_anchor_main.png) as the style anchor.
+When no input image is provided, craft one unified minimalist architectural light metaphor following [references/visual-dna.md](./references/visual-dna.md) and pass [assets/style_anchor_main.png](./assets/style_anchor_main.png) as the style anchor.
 
 ---
 
 ## Execution Paths (Universal · Cross-Platform)
 
-Pick the best available path in the user's environment:
-
 ### Path A · Local OpenAI Codex CLI（首选 · 内置 `image_gen` 免 API Key）
-Run the bundled cross-platform helper script [scripts/stylize.py](./scripts/stylize.py) (auto-discovers `codex` on macOS, Linux, and Windows including Microsoft Store `OpenAI.Codex`):
+Run [scripts/stylize.py](./scripts/stylize.py) (auto-discovers `codex` on macOS, Linux, and Windows including Microsoft Store `OpenAI.Codex`):
 
 ```bash
 # 0. Verify environment and bundled anchors
 python scripts/stylize.py --self-check
 
-# 1. Transform ANY uploaded image into this style (matches input aspect ratio or crops to target)
+# 1. Transform ANY uploaded image (default: editorial mode, auto ratio, medium effort)
 python scripts/stylize.py \
   --input "/path/to/user_image.jpg" \
-  --out-dir "./output" \
-  --name "styled_cover" \
-  --mode direct \
   --ratio 5:2
 
-# 2. Optional: guide emphasis with a short note
+# 2. Pure architectural empty scene (remove people, keep space & objects)
+python scripts/stylize.py \
+  --input "/path/to/portrait_in_room.jpg" \
+  --no-person \
+  --ratio 5:2
+
+# 3. Closer framing mode with custom direction note
 python scripts/stylize.py \
   --input "/path/to/user_image.jpg" \
-  --out-dir "./output" \
-  --note "Keep the desk lamp on the left and open the right background into warm light beams" \
-  --ratio 16:9
+  --mode faithful \
+  --ratio 16:9 \
+  --note "Make the storefront awning muted terracotta and cast two crisp diagonal shafts across the street"
 ```
 
-Supported `--ratio` presets (tip: default `--ratio auto` preserves natural proportions best; when turning a tall `4:3`/`1:1`/`2:3` photo into an ultra-wide `5:2` banner, `stylize.py` automatically enables anti-fisheye architectural reframing):
-- `auto` *(default for general restyling)* — picks the closest clean ratio to the input image (`5:2`, `16:9`, `3:2`, `1:1`, or `2:3`)
-- `5:2` / `x` — X Article banner (`1535×614`, dark clean bottom-left badge safe zone)
+Supported `--ratio` presets:
+- `auto` *(default)* — picks the closest clean ratio to the input image (`5:2`, `16:9`, `3:2`, `1:1`, or `2:3`)
+- `5:2` / `x` — X Article banner (`1535×614`, calm dark bottom-left safe zone for `𝕏 文章`)
 - `wechat` / `2.35:1` — WeChat Official Account header (`1536×654`)
-- `16:9` — Widescreen header / YouTube / Blog (`1536×864`)
+- `16:9` — Widescreen header (`1536×864`)
 - `3:2` / `full` — Full landscape master (`1536×1024`)
-- `1:1` — Square editorial artwork (`1024×1024`)
+- `1:1` — Square (`1024×1024`) · `2:3` / `portrait` — Vertical poster (`1024×1536`)
 
-Optional speed/quality flag: `--effort low|medium|high` (default `medium` — cuts Codex CLI runtime by ~50–65% vs. `xhigh` while keeping full `image_gen` visual quality).
+Speed/quality flag: `--effort low|medium|high` (default `medium`, ~2–3× faster than `xhigh`).
 
 ### Path B · OpenAI Images API（无 Codex CLI 时的通用 API 模式）
-If Codex CLI is not installed and the user has `OPENAI_API_KEY` set:
-
 ```bash
-python scripts/stylize.py \
-  --backend openai \
-  --input "/path/to/user_image.jpg" \
-  --out-dir "./output" \
-  --ratio 5:2
+python scripts/stylize.py --backend openai --input "/path/to/user_image.jpg" --ratio 5:2
 ```
 
-### Path C · Native Agent Image-Gen Tool（直接在 Codex / ChatGPT / Antigravity / 其他 Agent 对话内调用）
-If running inside an agent that already has a built-in image editing/generation tool (such as Codex Desktop `image_gen` or Antigravity `image-generator`):
-1. Load **both** the user's uploaded image and [assets/style_anchor_main.png](./assets/style_anchor_main.png) into context.
-2. Follow the dual-reference prompt blueprint in [references/restyle-guide.md](./references/restyle-guide.md) (explicitly labeling Image 1 = *Subject/Composition Source* and Image 2 = *Style, Texture & Palette Anchor ONLY*).
-3. Crop to the requested aspect ratio using Pillow if needed.
+### Path C · Native Agent Image-Gen Tool
+Load **both** the user's image and [assets/style_anchor_main.png](./assets/style_anchor_main.png) into context and apply the prompt blueprint in [references/restyle-guide.md](./references/restyle-guide.md).
 
 ---
 
-## Mandatory Visual Quality Gate（交付前必检 4 项）
+## Mandatory Visual Quality Gate（交付前必检 5 项）
 
-Before delivering the final file to the user, inspect the output image visually:
-1. **Zero Text**: Confirm no stray letters, Chinese characters, watermarks, or fake UI labels leaked from the original image.
-2. **Zero Close-Up Faces**: Confirm any human figure is a tasteful, distant faceless silhouette (or cleanly omitted).
-3. **Palette & Grain Fidelity**: Confirm the image stays firmly inside the deep slate petrol-teal + warm sunlit ivory + restrained terracotta accent palette with fine tactile paper grain (no neon saturation, no glossy plastic 3D, no raw snapshot look).
-4. **Clean Framing & Safe Zone**: Confirm key focal points are unclipped; for `5:2` X Article banners, verify the bottom-left corner stays calm dark slate-teal for platform badges.
+Inspect the final image visually before delivery:
+1. **Zero Text & Zero Brand Logos**: Screens, laptop lids, storefronts, and signs are 100% blank.
+2. **True Geometric Minimalism (Not a Photo Filter)**: Busy tiles, trusses, cloth wrinkles, and clutter are simplified into clean flat matte gouache/lithograph planes with uniform fine paper grain.
+3. **Natural Posture & Tactful Face Abstraction**: Original human orientation feels natural (no forced twisting to face the wall, no pitch-black blob head, no uncanny photorealistic face).
+4. **Bold Light Shafts & Substantial Terracotta Plane**: 1–3 crisp warm sunlit ivory shafts shape the space, and muted terracotta appears as one intentional architectural/furniture plane (5%–15% of frame), never an invisible speck.
+5. **Clean Framing & Safe Zone**: Unclipped key anchors; for `5:2` X Article banners, calm dark slate-teal bottom-left corner and zero fish-eye distortion.
 
 ---
 

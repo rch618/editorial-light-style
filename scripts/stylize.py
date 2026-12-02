@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Transform any single uploaded image (or text concept) into the Editorial Light Style.
+"""Transform any single uploaded image (or text concept) into the Editorial Light Style (v2.0).
 
 Supports:
   - Backend 1 (default): Local OpenAI Codex CLI built-in `image_gen` (no OPENAI_API_KEY required; works on macOS, Linux, and Windows)
@@ -116,6 +116,7 @@ def build_prompt(
     input_image: Path | None,
     anchor_path: Path,
     mode: str,
+    no_person: bool,
     note: str | None,
     concept: str | None,
     out_dir: Path,
@@ -132,18 +133,29 @@ def build_prompt(
     wide_expansion = bool(input_aspect and (target_aspect / input_aspect >= 1.4))
 
     if input_image is not None:
-        mode_instruction = (
-            "Faithfully preserve the core subject, spatial structure, and left-to-right layout of Image 1, "
-            "while completely transforming its rendering medium, lighting, surface texture, and colors into the style of Image 2."
-            if mode == "direct"
-            else "Extract the core symbolic objects and emotional contrast from Image 1, and re-compose them into a serene, spacious architectural light metaphor in the exact style of Image 2."
-        )
+        if mode == "editorial":
+            mode_instruction = (
+                "Reimagine Image 1 using RADICAL GEOMETRIC SIMPLIFICATION and MONUMENTAL NEGATIVE SPACE "
+                "(inspired by Edward Hopper and The New Yorker / Monocle minimalist editorial art — NOT a photorealistic color filter!). "
+                "Keep Image 1's recognizable story, key objects, and natural posture/facing direction, but pull the camera back so the core subject sits gracefully at ~20%–35% scale surrounded by 55%+ serene architectural negative space. "
+                "Strip away ALL noisy photorealistic micro-details (mosaic tiles, wallpaper patterns, steel truss rods, dense small window grids, realistic shirt wrinkles, individual hair strands, cluttered props) and rebuild walls, facades, furniture, and garments into clean, flat-plane matte gouache / dry-lithograph geometric masses."
+            )
+        elif mode == "faithful":
+            mode_instruction = (
+                "Preserve Image 1's spatial structure, framing, and natural subject posture while simplifying messy micro-details "
+                "and transforming its medium, lighting, surface grain, and palette into Image 2's flat matte editorial illustration style."
+            )
+        else:  # elevate
+            mode_instruction = (
+                "Extract the core symbolic objects and emotional contrast from Image 1, and freely re-compose them into a serene, spacious architectural light metaphor in the exact minimalist flat-plane style of Image 2."
+            )
+
         source_block = f"""### Dual-Image Roles:
-- **Image 1 (`{input_image.name}` — Content & Structure Source)**: Read its main subject, composition, spatial depth, and visual story. {mode_instruction}
-- **Image 2 (`{anchor_path.name}` — Style, Grain & Color Palette Anchor ONLY)**: Match its exact *New Yorker* / *Monocle* mid-century architectural illustration aesthetic, tactile fine paper grain, sweeping geometric light shafts, and three-color palette (**deep slate petrol-teal `#182830`/`#223843` shadows, warm sunlit ivory `#F3EAD8` light, muted terracotta-rust `#C4553A` accent**). **STRICT ANTI-LEAKAGE**: NEVER copy Image 2's curved ceiling arches, hanging dome lamp, auditorium steps, or right-edge red wall into Image 1's scene — apply the muted terracotta accent organically to ONE existing object or surface already present inside Image 1 (e.g. an awning, vase, armchair, coat, or door frame)."""
+- **Image 1 (`{input_image.name}` — Content & Posture Source)**: {mode_instruction}
+- **Image 2 (`{anchor_path.name}` — Style, Grain & Color Palette Anchor ONLY)**: Match its exact flat-plane matte gouache / dry lithograph illustration aesthetic, continuous fine paper grain, crisp sweeping warm sunlit ivory light shafts, and exact three-color palette (**deep slate petrol-teal `#182830`/`#223843` shadow architecture, warm sunlit ivory `#F3EAD8` crisp light beams, and ONE substantial muted terracotta-rust plane `#C4553A` occupying ~5%–15% of the frame**). **STRICT ANTI-LEAKAGE**: NEVER copy Image 2's curved ceiling arches, hanging dome lamp, auditorium steps, or right-edge wall into Image 1's scene — instead apply the substantial muted terracotta plane organically to ONE major existing wall panel, curtain, doorway, awning, or hero furniture piece inside Image 1 (never shrink terracotta down to a tiny invisible trinket)."""
     else:
         source_block = f"""### Style Reference Role:
-- **Image 1 (`{anchor_path.name}` — Style, Grain & Color Palette Anchor ONLY)**: Match its exact *New Yorker* / *Monocle* mid-century architectural illustration aesthetic, tactile fine paper grain, sweeping geometric light shafts, and three-color palette (**deep slate petrol-teal `#182830`/`#223843` shadows, warm sunlit ivory `#F3EAD8` light, muted terracotta-rust `#C4553A` accent**). Create an original unified composition for the concept below without copying unrelated objects from the anchor."""
+- **Image 1 (`{anchor_path.name}` — Style, Grain & Color Palette Anchor ONLY)**: Match its exact Edward Hopper × *The New Yorker* / *Monocle* minimalist architectural illustration aesthetic, flat matte gouache planes, continuous fine paper grain, crisp diagonal warm sunlit ivory light shafts (`#F3EAD8`), deep slate petrol-teal architectural shadows (`#182830`/`#223843`), and one substantial muted terracotta-rust plane (`#C4553A`, ~5%–15% of frame). Create an original unified composition for the concept below without copying unrelated objects from the anchor."""
 
     extra_block = ""
     if concept:
@@ -151,22 +163,34 @@ def build_prompt(
     if note:
         extra_block += f"\n\n### User Direction Note:\n{note.strip()}"
 
+    if no_person:
+        human_rule = (
+            "**PURE EMPTY ARCHITECTURE (`--no-person`)**: Remove all human figures completely and render a quiet, poetic architectural still-life "
+            "using only the space, furniture, hero objects, and sweeping warm light beams."
+        )
+    else:
+        human_rule = (
+            "**NATURAL POSTURE · HOPPER / NEW YORKER FACE ABSTRACTION (DO NOT TWIST HEADS, DO NOT PAINT BLACK BLOB HEADS)**: "
+            "Preserve the person's **natural original posture and facing direction** from Image 1 — NEVER awkwardly force a front-facing person to turn backward or face a wall, and NEVER paint their head or hands solid pitch-black like a featureless shadow mannequin! "
+            "Instead, combine (a) architectural camera pull-back (~20%–35% figure scale inside generous space) with (b) restrained flat-plane editorial abstraction: render the face strictly as 2–3 calm, matte geometric light-and-shadow color planes (soft cool slate-teal shadow gently veiling the eyes/brow, warm sunlit ivory rim along hair/cheek/shoulder, clean simplified silhouette cues for hair/glasses/beard, ZERO photorealistic eyes, pupils, nostrils, or skin pores)."
+        )
+
     if wide_expansion:
         safe_band = (
             f"Image 1 is significantly taller than the target wide `{w}x{h}` ({spec['label']}). "
-            f"**ANTI-FISHEYE REFRAMING**: Do NOT zoom far back to squeeze everything into a miniature panoramic strip and do NOT invent repetitive stretched buildings/clones along the far left/right edges. Maintain strong, imposing natural architectural scale within the central horizontal band of `{master}` (letting tall roofs or walls crop gracefully at the top if natural), and widen left/right breathing room with calm deep-teal negative space or simple quiet shadow planes."
+            f"**ANTI-FISHEYE WIDE REFRAMING**: Do NOT squeeze the entire tall scene into a miniature panoramic strip and do NOT invent repetitive cloned buildings along the left/right edges. Keep calm, monumental architectural scale in the central horizontal band of `{master}`, letting tall architectural slabs crop cleanly at the top edge if natural, and expand left/right breathing room with quiet deep-teal negative-space walls or clean shadow planes."
         )
     elif need_crop:
-        safe_band = f"Keep all key visual anchors (lamps, furniture bases, silhouettes, focal light origins) comfortably inside the central horizontal safe band so cropping `{master}` to `{w}x{h}` ({spec['label']}) clips nothing important."
+        safe_band = f"Keep all key visual anchors (lamp mounts, furniture bases, figures, key light origins) comfortably inside the central horizontal safe band of `{master}` so cropping to `{w}x{h}` ({spec['label']}) clips nothing important."
     else:
-        safe_band = f"Compose cleanly for `{w}x{h}` ({spec['label']}) with balanced breathing room on all four edges."
+        safe_band = f"Compose cleanly for `{w}x{h}` ({spec['label']}) with generous architectural breathing room."
 
     core_prompt = f"""{source_block}{extra_block}
 
 ### Universal Hard Constraints:
-1. **STRICTLY ZERO TEXT & ZERO BRAND LOGOS**: Remove or omit ALL text, Chinese characters, English letters, numbers, UI overlays, signage, watermarks, and hardware brand marks (keep laptop lids, screens, storefronts, and paper completely blank).
-2. **NATURAL FACE-FREE HUMAN FRAMING**: Never render close-up recognizable faces — AND **never paint a close/medium human head or hands solid pitch-black like a featureless mannequin**. Naturally turn any human subject in Image 1 into a calm **back-view or three-quarter rear over-the-shoulder view** (natural hair, clothing, and shaded hands visible, face turned cleanly away) or pull back to a tiny distant atmospheric figure in shadow.
-3. **LOCKED PALETTE & PAPER GRAIN**: Deep slate petrol-teal shadows (`#182830` / `#223843`), warm sunlit ivory illumination (`#F3EAD8`), and one restrained muted terracotta accent (`#C4553A`), unified by fine tactile dry-paper grain. No neon colors, no glossy 3D plastic, no raw snapshot realism.
+1. **STRICTLY ZERO TEXT & ZERO BRAND LOGOS**: Remove ALL text, Chinese characters, English letters, numbers, UI overlays, signage, watermarks, and hardware logos (keep storefronts, signs, paper, screens, and laptop lids 100% blank).
+2. **RADICAL GEOMETRIC SIMPLIFICATION & HERO LIGHT SHAFTS**: Never produce a "photo with a vintage filter". Eliminate busy wall tiles, steel truss rods, realistic cloth wrinkles, and micro-clutter. Shape the entire composition with **1–3 crisp, dramatic diagonal warm sunlit ivory light beams or lamp cones** cutting cleanly across matte deep slate-teal planes, balanced by **one substantial muted terracotta plane (5%–15% of canvas)** and uniform fine dry-paper grain.
+3. {human_rule}
 4. **FRAMING & BADGE SAFE ZONE**: {safe_band} Keep the bottom-left corner calm dark slate-teal without clutter so platform overlays sit cleanly."""
 
     if not for_codex:
@@ -196,7 +220,7 @@ Fast-path rule: All style specs and output paths are self-contained below; do NO
 {core_prompt}
 
 ### Validation & Output Deliverables (save in `{out_dir}`):
-1. Inspect every generated master with `view_image` to verify strictly zero text/logos, natural face-free framing (no pitch-black mannequin head), zero anchor geometry leakage, exact palette/grain fidelity, and unclipped composition. Refine once only if a real defect appears.
+1. Inspect every generated master with `view_image` to verify: strictly zero text/logos, genuine flat-plane geometric minimalism (not a detailed photo filter!), natural un-twisted human posture with subtle light-shadow facial abstraction (no pitch-black mannequin head), substantial terracotta plane (5%–15%), crisp light shafts, zero anchor geometry leakage, and unclipped framing. Refine once only if a real defect appears.
 2. Copy/save deliverables into `{out_dir}`:
 {deliverables}{crop_step}
 5. Report all saved file paths clearly.
@@ -288,7 +312,13 @@ def main() -> int:
     parser.add_argument("--input", type=Path, help="Path to user's uploaded image to transform into this style")
     parser.add_argument("--concept", help="Text concept when generating without an input image")
     parser.add_argument("--note", help="Optional extra direction note when restyling an input image")
-    parser.add_argument("--mode", choices=["direct", "elevate"], default="direct", help="Restyle fidelity mode")
+    parser.add_argument(
+        "--mode",
+        choices=["editorial", "faithful", "elevate", "direct"],
+        default="editorial",
+        help="Style transfer mode: editorial (default Hopper/New-Yorker geometric distillation), faithful (closer photo framing), elevate (free metaphor)",
+    )
+    parser.add_argument("--no-person", action="store_true", help="Omit human figures completely for a pure empty architectural scene")
     parser.add_argument("--anchor", choices=sorted(ANCHORS.keys()), default="main", help="Bundled style anchor")
     parser.add_argument(
         "--ratio",
@@ -299,9 +329,14 @@ def main() -> int:
     parser.add_argument("--variants", type=int, default=1, choices=[1, 2, 3], help="Number of outputs")
     parser.add_argument("--out-dir", type=Path, default=None, help="Output directory (defaults to <input_dir>/editorial_styled_output or ./output)")
     parser.add_argument("--name", default="editorial_styled", help="Output filename prefix")
-    parser.add_argument("--effort", choices=["low", "medium", "high"], default="medium", help="Codex reasoning effort (default: medium for fast image generation)")
+    parser.add_argument("--effort", choices=["low", "medium", "high"], default="medium", help="Codex reasoning effort (default: medium)")
+    parser.add_argument("--timeout", type=int, default=240, help="Timeout in seconds per Codex CLI attempt (default: 240)")
+    parser.add_argument("--retries", type=int, default=1, help="Automatic retries if a Codex CLI run stalls/times out (default: 1)")
     parser.add_argument("--dry-run", action="store_true", help="Preview command and assembled prompt without running")
     args = parser.parse_args()
+
+    # Backwards-compatibility alias: map legacy `direct` to `faithful`
+    mode = "faithful" if args.mode == "direct" else args.mode
 
     codex_exe = find_codex_exe()
     pillow_ok = True
@@ -313,6 +348,7 @@ def main() -> int:
     if args.self_check:
         report = {
             "skill_root": str(SKILL_ROOT),
+            "version": "2.0.0",
             "platform": platform.system(),
             "codex_exe": str(codex_exe) if codex_exe else None,
             "openai_api_key_set": bool(os.environ.get("OPENAI_API_KEY")),
@@ -345,7 +381,8 @@ def main() -> int:
     prompt_text = build_prompt(
         input_image=input_image,
         anchor_path=anchor_path,
-        mode=args.mode,
+        mode=mode,
+        no_person=args.no_person,
         note=args.note,
         concept=args.concept,
         out_dir=out_dir,
@@ -357,7 +394,7 @@ def main() -> int:
 
     if args.backend == "openai":
         if args.dry_run:
-            print(f"=== DRY RUN (OpenAI API · model={args.model} · ratio={ratio_key} · out={out_dir}) ===")
+            print(f"=== DRY RUN (OpenAI API · model={args.model} · mode={mode} · ratio={ratio_key} · out={out_dir}) ===")
             print(prompt_text)
             return 0
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -396,7 +433,7 @@ def main() -> int:
     cmd.extend(["-i", str(anchor_path), "-o", str(last_msg_file), "-"])
 
     if args.dry_run:
-        print(f"=== DRY RUN (Codex CLI · ratio={ratio_key} · out={out_dir}) ===")
+        print(f"=== DRY RUN (Codex CLI · mode={mode} · ratio={ratio_key} · out={out_dir}) ===")
         print(" ".join(f'"{c}"' if " " in c else c for c in cmd))
         print("\n=== ASSEMBLED PROMPT ===")
         print(prompt_text)
@@ -404,8 +441,28 @@ def main() -> int:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / f"{args.name}_codex_prompt.txt").write_text(prompt_text, encoding="utf-8")
-    proc = subprocess.run(cmd, input=prompt_text, text=True, encoding="utf-8", check=False)
-    return proc.returncode
+    max_attempts = max(1, 1 + args.retries)
+    for attempt in range(1, max_attempts + 1):
+        try:
+            proc = subprocess.run(
+                cmd,
+                input=prompt_text,
+                text=True,
+                encoding="utf-8",
+                timeout=args.timeout if args.timeout > 0 else None,
+                check=False,
+            )
+            return proc.returncode
+        except subprocess.TimeoutExpired:
+            if attempt < max_attempts:
+                print(
+                    f"WARNING: Codex CLI timed out after {args.timeout}s (attempt {attempt}/{max_attempts}); retrying...",
+                    file=sys.stderr,
+                )
+                continue
+            print(f"ERROR: Codex CLI timed out after {args.timeout}s on final attempt.", file=sys.stderr)
+            return 124
+    return 1
 
 
 if __name__ == "__main__":

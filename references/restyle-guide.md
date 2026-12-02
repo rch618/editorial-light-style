@@ -1,45 +1,52 @@
-# One-Image Style Transfer Guide（任意上传图转绘指南）
+# One-Image Style Transfer Guide（任意上传图转绘指南 · v2.0）
 
-This guide explains how to translate **any single image uploaded by a user** into the locked `editorial-light-style` aesthetic without losing the soul of the original image or introducing visual defects.
-
----
-
-## 1. Input-Type Translation Matrix
-
-| Uploaded Image Type | What to Preserve | What to Transform / Remove |
-| --- | --- | --- |
-| **Real-world Scene / Street / Venue / Office** | Overall architectural geometry, spatial depth, main light direction, signature furniture or landmarks. | Strip signage, brand logos, messy cables, crowds, and clutter; convert walls into deep slate petrol-teal (`#182830`), sunlight/lamps into warm ivory beams (`#F3EAD8`), and pick one vertical element as the muted terracotta accent (`#C4553A`). |
-| **Portrait / Person Photo / Existing Cover with Face** | The subject's *story/context* (desk, workspace, stage, outdoor path, posture/vibe) and left-right spatial balance. | **Never keep a close-up realistic face — and never paint a medium/close figure's head solid pitch-black like a featureless mannequin.** Naturally rotate the camera to a calm **back-view or three-quarter rear over-the-shoulder angle** (natural hair, clothing, and shaded hands visible, face turned cleanly away) or pull back to a tiny distant atmospheric figure in deep shadow. Wipe all laptop/device logos blank and remove all overlay text. |
-| **Product / Object / Desk Still-Life** | The silhouette and placement of 1–3 hero objects. | Simplify busy labels/branding into clean blank geometric surfaces; stage the objects under a single dramatic warm ivory light cone against quiet deep slate-teal space with one terracotta surface edge. |
-| **Screenshot / Article Card / Poster with Text** | The visual motif behind the card (if any) and the emotional mood. | Delete **100% of text, UI badges, borders, buttons, and watermarks**. Reimagine the underlying scene as a pure text-free editorial artwork. |
-| **Rough Sketch / Wireframe / Layout Draft** | Exact block placement and left-to-right visual flow drawn by the user. | Elevate rough lines into monumental, textured architectural volumes bathed in warm ivory light shafts with fine paper grain. |
+This guide defines how to transform **any single uploaded image** into our **Edward Hopper × *The New Yorker* minimalist architectural-light illustration style** — achieving true artistic distillation rather than a mere color filter over a photograph.
 
 ---
 
-## 2. Two Restyle Modes
+## 1. Core Philosophy: Distillation, Not Filtering
 
-### A. `direct` Mode (Default — Faithful Restyle)
-- Keeps the recognizable spatial structure and core subject(s) of the uploaded image.
-- Replaces photography, harsh colors, clutter, faces, and text with our exact *New Yorker / Monocle* architectural paper-grain medium and three-color palette.
+When turning a real photo into `editorial-light-style`, apply **four disciplined creative moves**:
 
-### B. `elevate` Mode (Editorial Metaphor Upgrade)
-- Extracts the emotional contrast or symbolic objects from the uploaded image.
-- Rebuilds the scene into a spacious, poetic architectural composition (for example: left lamp -> right sweeping light beams, progressive portals of light, or curtain-divided backstage vs. spotlight contrast).
+1. **Radical Geometric Simplification（狠做几何减法）**:
+   - Strip away photorealistic micro-noise: decorative wall tiles, wallpaper patterns, tangled steel truss struts, dense window grids, realistic clothing folds, individual hair strands, cables, crowds, and surface clutter.
+   - Rebuild walls, facades, tables, and garments as **clean, matte flat-plane gouache / dry-lithograph volumes** unified by continuous fine paper grain.
+2. **Monumental Negative Space × Restrained Subject（大空间 × 小主体）**:
+   - Pull the camera back from tight close-ups so the hero subject occupies **20%–35%** of the frame, surrounded by **55%+** serene deep slate petrol-teal architectural breathing room.
+3. **Crisp Architectural Light Shafts + Substantial Terracotta Plane（硬边暖光柱 + 陶土红成块落地）**:
+   - Replace flat ambient lighting with **1–3 crisp diagonal warm sunlit ivory shafts or overhead lamp cones** (`#F3EAD8`).
+   - Assign muted terracotta-rust (`#C4553A`) to **one substantial architectural plane or hero object** (~5%–15% of canvas — a wall panel, doorway, curtain, awning, or armchair), never shrinking it to a tiny unnoticeable trinket.
+4. **Natural Posture · Editorial Face Abstraction（不强行扭头，也不涂黑头！）**:
+   - **Preserve the subject's natural facing direction and posture** from Image 1 whenever possible (never awkwardly twist a front-facing seated/standing person to face a wall!).
+   - Avoid uncanny AI faces through **three authentic *New Yorker* / Edward Hopper techniques**:
+     - **Architectural pull-back**: At 20%–35% scene scale, facial features naturally simplify into calm minimalist shapes.
+     - **Simplified matte light-shadow planes**: Render the face as 2–3 flat, understated matte color planes (a warm sunlit cheek/forehead edge + soft cool slate-teal shadow veiling the eyes and lower face; keep subtle silhouette cues like hair shape, glasses rim, or beard geometry, with **zero photorealistic eyes, pupils, nostrils, or wrinkles**).
+     - **Light-shadow veil**: Let a crisp shaft of light or cast architectural shadow slice gracefully across the subject's shoulder/brow.
+   - If the user passes `--no-person`, remove human figures completely and tell the story through the illuminated space and remaining objects alone.
+
+---
+
+## 2. Input-Type Translation Matrix
+
+| Uploaded Image Type | How `editorial` Mode (v2.0 Default) Distills It |
+| --- | --- |
+| **Urban Street / Architecture / Crowded Venue** | Delete 100% of signs, logos, cables, tiny window panes, and steel truss clutter. Simplify buildings into monolithic deep slate-teal geometric slabs with bold sunlit ivory planes, one clean muted terracotta awning/facade, wide calm streets, and a handful of tiny minimalist silhouettes. |
+| **Front-Facing Portrait / Person Working Indoors** | **Keep the person's natural facing posture** — do NOT twist them backward and do NOT paint their head solid pitch-black! Pull the camera back into a quiet, spacious minimalist architectural room (strip busy wallpaper/mosaic tiles completely); render the person in simplified flat matte planes with soft shadow veiling their eyes and warm light grazing their shoulder; make one full wall panel, curtain, or chair muted terracotta; wipe all laptop/device lids 100% blank. |
+| **Close-Up Product / Desk Still-Life** | Pull back slightly into a serene matte table + dark slate-teal backdrop; simplify 1–3 hero objects into clean unbranded geometric forms illuminated by one crisp warm overhead lamp cone or diagonal beam, with one bold terracotta accent surface/object. |
+| **Screenshot / Article Card / Poster** | Remove 100% of text, UI chrome, badges, and borders; reconstruct the underlying visual motif as a spacious, text-free architectural light composition. |
+| **Rough Sketch / Layout Wireframe** | Keep the user's spatial block rhythm and transform lines into monumental flat-plane paper-grain architecture with sweeping ivory light shafts. |
 
 ---
 
 ## 3. Dual-Reference Prompt Blueprint (For Native Agent `image_gen` Calls)
 
-When invoking an image-generation/editing tool directly inside any agent:
-
 ```text
-Transform Image 1 (user's uploaded content/structure source) into the exact editorial illustration style of Image 2 (style_anchor_main.png — Style, Texture & Color Palette Anchor ONLY).
+Reimagine Image 1 (user's uploaded content/posture source) as a minimalist architectural-light editorial illustration in the exact visual medium of Image 2 (style_anchor_main.png — Style, Grain & Color Palette Anchor ONLY), inspired by Edward Hopper and The New Yorker / Monocle feature artwork.
 
-- From Image 1 (Content Source): Preserve the core subject, spatial depth, and main compositional layout, simplifying cluttered background details into clean monumental architectural forms.
-- From Image 2 (Style Anchor ONLY): Match the exact mid-century-meets-modern New Yorker / Monocle architectural illustration aesthetic, fine tactile dry-paper grain, dramatic soft geometric light beams, and exact three-color palette: deep slate petrol-teal shadows (#182830 / #223843), warm sunlit ivory light (#F3EAD8), and one restrained muted terracotta-rust accent (#C4553A). NEVER copy Image 2's arched ceiling beams, hanging dome lamp, auditorium steps, or right-edge red wall into Image 1's scene — apply the terracotta accent organically to ONE existing object or surface inside Image 1 (e.g., an armchair, awning, vase, door frame, or coat).
+- From Image 1 (Content & Natural Posture Source): Keep the core subject, key objects, and natural posture/facing direction, but apply RADICAL GEOMETRIC SIMPLIFICATION — remove busy photo micro-details (mosaic tiles, wallpaper patterns, truss rods, realistic cloth wrinkles, individual hair strands, crowds, cables) and pull the camera back so the subject sits comfortably at ~20%–35% scale inside spacious calm architecture.
+- From Image 2 (Style, Grain & Palette Anchor ONLY): Match the flat-plane matte gouache / dry lithograph texture, fine continuous paper grain, crisp sweeping warm sunlit ivory light shafts (#F3EAD8), deep slate petrol-teal shadow architecture (#182830 / #223843), and one substantial muted terracotta-rust plane (#C4553A, ~5%–15% of canvas applied organically to ONE wall, curtain, awning, door, or hero furniture piece inside Image 1). NEVER copy Image 2's curved ceiling arches, hanging dome lamp, auditorium steps, or right-edge red wall.
 - Hard Constraints:
-  1. STRICTLY ZERO TEXT & ZERO BRAND LOGOS: Remove all words, letters, numbers, laptop/device logos, signage, and watermarks; leave screens, paper, and hardware lids completely blank.
-  2. NATURAL FACE-FREE HUMAN FRAMING: Never render visible close-up faces AND never paint a medium-shot person's head solid pitch-black like a mannequin. Reframe any person from a natural back-view or three-quarter rear angle (hair and clothing rendered naturally, face turned away) or as a tiny distant figure in deep shadow.
-  3. ANTI-FISHEYE WIDE REFRAMING: When adapting a taller/square photo into an ultra-wide 5:2 banner, do NOT shrink the subject into a miniature panoramic strip or invent repetitive stretched buildings on the margins; keep natural architectural scale and expand left/right space with calm dark shadow or quiet wall planes.
-  4. SAFE FRAMING: Keep all essential visual anchors comfortably inside the target aspect ratio safe band, with calm uncluttered dark slate-teal space in the bottom-left corner.
+  1. STRICTLY ZERO TEXT & ZERO BRAND LOGOS: Leave all signs, screens, paper, and laptop lids completely blank.
+  2. NATURAL POSTURE · EDITORIAL FACE ABSTRACTION: Do NOT force a front-facing person to twist around backward, and do NOT paint their head solid pitch-black. Keep their natural facing direction at architectural scene scale, rendering the face purely as 2–3 calm matte light-and-shadow color planes (soft slate shadow veiling the eyes, warm ivory rim light, zero photorealistic facial features).
+  3. SAFE FRAMING: Maintain natural imposing architectural scale without fish-eye shrinking; keep the bottom-left corner calm dark slate-teal.
 ```
