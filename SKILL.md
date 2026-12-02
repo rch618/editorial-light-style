@@ -13,7 +13,7 @@ license: CC-BY-NC-SA-4.0
 metadata:
   author: rch618
   repository: https://github.com/rch618/editorial-light-style
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Editorial Light Style · 一图转「深青暖光纸纹杂志插画风」通用 Skill

@@ -141,9 +141,10 @@ def build_prompt(
             )
             anchor_note = (
                 "Match and elevate its rich, gallery-grade painterly editorial texture: **heavy archival cotton-rag paper tooth & fine dry-lithograph tactile grain**, "
-                "rich subtle material differentiation (matte plaster, softly grained wood, ceramic, woven fabric, fur, snow, or matte leather catching raking light), velvety volumetric warm sunlit ivory light shafts (`#F3EAD8` with gentle atmospheric falloff), "
-                "deep slate petrol-teal shadow surfaces (`#182830`/`#223843`), and restrained muted terracotta-rust accents (`#C4553A`). "
+                "rich subtle material differentiation (matte plaster, softly grained wood, ceramic, woven fabric, fur, snow, or matte leather catching raking light), crisp luminous warm sunlit ivory light shafts (`#F3EAD8` — clear and sculptural, never muddy/foggy), "
+                "rich velvety deep slate petrol-teal shadow planes (`#182830`/`#223843` occupying a strong ~45%–60% tonal base for high-contrast dignity), and restrained muted terracotta-rust accents (`#C4553A`). "
                 "**BRIGHT-GROUND / FLAT-LAY CONVERSION**: If Image 1 has a bright white background or white tabletop (such as overhead food, product flat-lays, or bright white rooms), decisively transform that bright neutral surface into deep matte slate petrol-teal (`#182830`/`#223843`) with dramatic raking warm ivory light beams so the image never looks like a pale washed-out photo filter — while keeping edible food warm, golden, ivory, ochre, and appetizing (NEVER tint food greenish-blue!). "
+                "**ANTI-BOKEH & ANTI-MACRO-PHOTO RULE**: If Image 1 is a close-up/macro photo with heavy shallow-DOF camera blur (blurry foreground paws, out-of-focus seats, or glossy micro-pebbled leather/chrome), **ELIMINATE photographic lens bokeh blur and glossy macro photorealism** — re-render the entire scene with crisp, intentional matte gouache / dry-lithograph edges and atmospheric deep slate-teal shadow depth so it reads unmistakably as a museum-grade hand-illustrated editorial print, never a DSLR macro photo. "
                 "**STRICT ANTI-LEAKAGE**: NEVER copy Image 2's curved ceiling arches, hanging dome lamp, auditorium steps, or artificial right-edge red wall into Image 1's scene — "
                 "apply the muted terracotta accent organically to ONE existing element inside Image 1 (e.g. an awning, drapery, pillow, window frame, radio casing, smokestack, berry accent, or wooden ledge)."
             )
@@ -209,7 +210,7 @@ def build_prompt(
     core_prompt = f"""{source_block}{extra_block}
 
 ### Universal Hard Constraints:
-1. **STRICTLY ZERO TEXT & ZERO BRAND LOGOS**: Remove or omit ALL text, Chinese characters, English letters, numbers, UI overlays, signage, watermarks, and hardware brand marks (keep storefronts, signs, screens, paper, and laptop lids 100% blank).
+1. **STRICTLY ZERO TEXT & ZERO BRAND LOGOS — WITH NATURAL DESIGN REPLACEMENT**: Remove ALL text, Chinese characters, English letters, numbers, UI overlays, signage, watermarks, and hardware logos. **NEVER leave awkward "erased blank white boxes"**: dissolve messy background posters/wall signs seamlessly into calm deep slate petrol-teal shadow wall (no empty floating blank frames!), render foreground magazines/books with clean text-free minimalist geometric cover bands in slate-teal/ivory (not a raw empty white slab), and render instrument dials with subtle number-free minimalist geometric tick marks.
 2. {human_rule}
 3. **ELEVATED ARCHIVAL PRINT TEXTURE, PALETTE & VOLUMETRIC LIGHT**: Deep slate petrol-teal shadows (`#182830` / `#223843`), luminous warm sunlit ivory directional light shafts (`#F3EAD8` with soft atmospheric depth and subtle rim-light falloff across wood, fabric, and architecture), and restrained muted terracotta accents (`#C4553A`), unified edge-to-edge by refined **archival matte cotton-paper tooth and fine dry-lithograph grain** (rich tactile museum-print finish — zero muddy digital blur, zero cheap smooth airbrush gradients, zero glossy 3D plastic, zero raw snapshot look).
 4. **FRAMING & BADGE SAFE ZONE**: {safe_band} Keep the bottom-left corner calm dark slate-teal without clutter so platform overlays sit cleanly."""
@@ -366,7 +367,7 @@ def main() -> int:
     if args.self_check:
         report = {
             "skill_root": str(SKILL_ROOT),
-            "version": "2.3.0",
+            "version": "2.4.0",
             "platform": platform.system(),
             "codex_exe": str(codex_exe) if codex_exe else None,
             "openai_api_key_set": bool(os.environ.get("OPENAI_API_KEY")),
