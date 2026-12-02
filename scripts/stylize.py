@@ -209,7 +209,7 @@ def build_prompt(
     core_prompt = f"""{source_block}{extra_block}
 
 ### Universal Hard Constraints:
-1. **STRICTLY ZERO TEXT & ZERO BRAND LOGOS**: Remove or omit ALL text, Chinese characters, English letters, numbers, UI overlays, signage, watermarks, and hardware brand marks (keep storefronts, signs, screens, paper, and laptop lids 100% blank).
+1. **STRICTLY ZERO TEXT & ZERO BRAND LOGOS**: Remove or omit ALL text, Chinese characters, English letters, numbers, UI overlays, signage, watermarks, and hardware brand marks (keep storefronts, signs, screens, paper, and laptop lids 100% blank; when wiping large typography off a central hero product label or magazine cover, replace it with a clean, balanced, text-free geometric color-block panel in our locked palette rather than an awkward empty blank patch).
 2. {human_rule}
 3. **ELEVATED ARCHIVAL PRINT TEXTURE, PALETTE & VOLUMETRIC LIGHT**: Deep slate petrol-teal shadows (`#182830` / `#223843`), luminous warm sunlit ivory directional light shafts (`#F3EAD8` with soft atmospheric depth and subtle rim-light falloff across wood, fabric, and architecture), and restrained muted terracotta accents (`#C4553A`), unified edge-to-edge by refined **archival matte cotton-paper tooth and fine dry-lithograph grain** (rich tactile museum-print finish — zero muddy digital blur, zero cheap smooth airbrush gradients, zero glossy 3D plastic, zero raw snapshot look).
 4. **FRAMING & BADGE SAFE ZONE**: {safe_band} Keep the bottom-left corner calm dark slate-teal without clutter so platform overlays sit cleanly."""
@@ -366,7 +366,7 @@ def main() -> int:
     if args.self_check:
         report = {
             "skill_root": str(SKILL_ROOT),
-            "version": "2.3.0",
+            "version": "2.3.1",
             "platform": platform.system(),
             "codex_exe": str(codex_exe) if codex_exe else None,
             "openai_api_key_set": bool(os.environ.get("OPENAI_API_KEY")),

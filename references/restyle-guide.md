@@ -8,7 +8,7 @@ This guide defines how to transform **any single uploaded image** into our rich,
 
 1. **Preserve Authentic Depth & Architectural Richness**:
    - Keep the recognizable spatial structure, architectural character, and natural scale of the uploaded photo. Do **not** strip an interesting room or street down into a barren, empty flat-color box.
-   - Remove genuine visual noise: text signs, billboards, brand logos, watermarks, UI borders, and cluttered foreground trash.
+   - Remove genuine visual noise: text signs, billboards, brand logos, watermarks, UI borders, and cluttered foreground trash (when wiping large typography off a hero product label or magazine cover, replace it with a balanced, text-free geometric color-block panel in the locked palette rather than an empty blank patch).
 2. **Transform Lighting, Palette & Tactile Medium**:
    - Unify the scene in **deep slate petrol-teal shadows (`#182830` / `#223843`)**, **warm sunlit ivory directional light beams (`#F3EAD8`)**, and **restrained muted terracotta-rust accents (`#C4553A`)** applied organically to existing surfaces or objects inside the uploaded photo (an awning, vase, armchair, door frame, or drapery).
    - Coat the entire artwork in consistent, fine **painterly dry-paper / lithograph grain**.
