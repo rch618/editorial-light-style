@@ -12,7 +12,7 @@ license: CC-BY-NC-SA-4.0
 metadata:
   author: rch618
   repository: https://github.com/rch618/editorial-light-style
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Editorial Light Style · 一图转「无字建筑光影杂志风」通用 Skill
@@ -21,7 +21,7 @@ Upload **any single image** (a photograph, scene, workspace, portrait, product, 
 
 - **Signature Palette**: Deep slate petrol-teal (`#182830` / `#223843`) + warm sunlit ivory (`#F3EAD8`) + muted terracotta accent (`#C4553A`)
 - **Signature Texture**: Fine tactile paper grain with poetic geometric shafts of light
-- **Restraint Rules**: Strictly **zero text** anywhere and **zero close-up human faces** (any person in the source image is gracefully abstracted into a calm, distant, faceless back-view or side silhouette)
+- **Restraint Rules**: Strictly **zero text / zero brand logos** anywhere, **zero close-up faces** (human subjects are naturally reframed from a calm back-view or three-quarter rear angle — never blacked-out mannequin heads), and **zero anchor-element leakage** (apply the terracotta accent organically to one existing surface/object in the user's photo rather than copying the anchor's arches or right-edge red wall)
 
 ---
 
@@ -72,13 +72,15 @@ python scripts/stylize.py \
   --ratio 16:9
 ```
 
-Supported `--ratio` presets:
+Supported `--ratio` presets (tip: default `--ratio auto` preserves natural proportions best; when turning a tall `4:3`/`1:1`/`2:3` photo into an ultra-wide `5:2` banner, `stylize.py` automatically enables anti-fisheye architectural reframing):
 - `auto` *(default for general restyling)* — picks the closest clean ratio to the input image (`5:2`, `16:9`, `3:2`, `1:1`, or `2:3`)
 - `5:2` / `x` — X Article banner (`1535×614`, dark clean bottom-left badge safe zone)
 - `wechat` / `2.35:1` — WeChat Official Account header (`1536×654`)
 - `16:9` — Widescreen header / YouTube / Blog (`1536×864`)
 - `3:2` / `full` — Full landscape master (`1536×1024`)
 - `1:1` — Square editorial artwork (`1024×1024`)
+
+Optional speed/quality flag: `--effort low|medium|high` (default `medium` — cuts Codex CLI runtime by ~50–65% vs. `xhigh` while keeping full `image_gen` visual quality).
 
 ### Path B · OpenAI Images API（无 Codex CLI 时的通用 API 模式）
 If Codex CLI is not installed and the user has `OPENAI_API_KEY` set:

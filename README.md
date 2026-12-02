@@ -22,7 +22,7 @@
 
 ## 核心特性
 
-- **一图即转（Upload 1 Image → Instant Restyle）**：直接发一张任意参考图给 AI Agent，自动保留核心主体与空间层次、剔除杂乱背景与文字水印、把人物抽象为克制的远景背影剪影，并锁死深青 + 暖白 + 陶土红三色盘与细腻纸纹肌理。
+- **一图即转（Upload 1 Image → Instant Restyle）**：直接发一张任意参考图给 AI Agent，自动保留核心主体与空间层次、剔除杂乱背景与文字商标、把人物自然重塑为克制的侧后背影（绝不画“黑头剪影人偶”），并锁死深青 + 暖白 + 陶土红三色盘与细腻纸纹肌理（内置防锚图串图与防鱼眼拉远保护）。
 - **双模式切换**：
   - `direct`（默认忠实转绘）：忠实保留原图构图结构与主体，只做风格、光影与材质蜕变；
   - `elevate`（意象升华）：提取原图核心符号，重构为更有留白与叙事张力的宽幅杂志头图。
@@ -73,11 +73,12 @@ git clone https://github.com/rch618/editorial-light-style.git ~/.agents/skills/e
 # 1. 检查本机 Codex CLI / 锚图 / Pillow 环境
 python scripts/stylize.py --self-check
 
-# 2. 上传任意一张图，默认走本机 Codex CLI 内置 image_gen（无需 API Key）
+# 2. 上传任意一张图，默认走本机 Codex CLI 内置 image_gen（免 API Key，默认 --effort medium 提速约 2-3 倍）
 python scripts/stylize.py \
   --input "./my_photo.jpg" \
   --out-dir "./output" \
-  --ratio 5:2
+  --ratio 5:2 \
+  --effort medium
 
 # 3. 意象升华模式 + 自定义微调提示
 python scripts/stylize.py \
