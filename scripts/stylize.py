@@ -141,10 +141,10 @@ def build_prompt(
             )
             anchor_note = (
                 "Match and elevate its rich, gallery-grade painterly editorial texture: **heavy archival cotton-rag paper tooth & fine dry-lithograph tactile grain**, "
-                "rich subtle material differentiation (matte plaster, softly grained wood, ceramic, woven fabric, fur, snow, or matte leather catching raking light), crisp luminous warm sunlit ivory light shafts (`#F3EAD8` — clear and sculptural, never muddy/foggy), "
-                "rich velvety deep slate petrol-teal shadow planes (`#182830`/`#223843` occupying a strong ~45%–60% tonal base for high-contrast dignity), and restrained muted terracotta-rust accents (`#C4553A`). "
-                "**BRIGHT-GROUND / FLAT-LAY CONVERSION**: If Image 1 has a bright white background or white tabletop (such as overhead food, product flat-lays, or bright white rooms), decisively transform that bright neutral surface into deep matte slate petrol-teal (`#182830`/`#223843`) with dramatic raking warm ivory light beams so the image never looks like a pale washed-out photo filter — while keeping edible food warm, golden, ivory, ochre, and appetizing (NEVER tint food greenish-blue!). "
-                "**ANTI-BOKEH & ANTI-MACRO-PHOTO RULE**: If Image 1 is a close-up/macro photo with heavy shallow-DOF camera blur (blurry foreground paws, out-of-focus seats, or glossy micro-pebbled leather/chrome), **ELIMINATE photographic lens bokeh blur and glossy macro photorealism** — re-render the entire scene with crisp, intentional matte gouache / dry-lithograph edges and atmospheric deep slate-teal shadow depth so it reads unmistakably as a museum-grade hand-illustrated editorial print, never a DSLR macro photo. "
+                "rich subtle material differentiation (matte plaster, softly grained wood, ceramic, woven fabric, fur, snow, or matte leather catching raking light), **velvety, physically natural volumetric warm sunlit ivory light (`#F3EAD8` with soft, organic feathered falloff — NEVER harsh artificial razor-edged geometric light cutouts!)**, "
+                "deep slate petrol-teal shadow surfaces (`#182830`/`#223843`), and restrained muted terracotta-rust accents (`#C4553A`). "
+                "**NATURAL OPTICAL DEPTH**: Preserve the source photo's natural, gentle foreground/background depth falloff so close-ups feel organic and painterly (do NOT harshly over-sharpen naturally soft foreground edges, and convert glossy macro plastic/leather sheen into soft matte archival print texture). "
+                "**BRIGHT-GROUND / FLAT-LAY CONVERSION**: If Image 1 has a bright white background or white tabletop (such as overhead food, product flat-lays, or bright white rooms), decisively transform that bright neutral surface into deep matte slate petrol-teal (`#182830`/`#223843`) with soft raking warm ivory daylight so the image never looks like a pale washed-out photo filter — while keeping edible food warm, golden, ivory, ochre, and appetizing (NEVER tint food greenish-blue!). "
                 "**STRICT ANTI-LEAKAGE**: NEVER copy Image 2's curved ceiling arches, hanging dome lamp, auditorium steps, or artificial right-edge red wall into Image 1's scene — "
                 "apply the muted terracotta accent organically to ONE existing element inside Image 1 (e.g. an awning, drapery, pillow, window frame, radio casing, smokestack, berry accent, or wooden ledge)."
             )
@@ -367,7 +367,7 @@ def main() -> int:
     if args.self_check:
         report = {
             "skill_root": str(SKILL_ROOT),
-            "version": "2.4.0",
+            "version": "2.5.0",
             "platform": platform.system(),
             "codex_exe": str(codex_exe) if codex_exe else None,
             "openai_api_key_set": bool(os.environ.get("OPENAI_API_KEY")),
