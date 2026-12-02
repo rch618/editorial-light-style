@@ -1,0 +1,38 @@
+Editorial Light Style (editorial-light-style)
+Copyright (c) 2026 rch618 (https://github.com/rch618)
+
+Original Repository:
+https://github.com/rch618/editorial-light-style
+
+========================================================================
+LICENSE SUMMARY (中文 / English)
+========================================================================
+
+本项目采用「知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议」（CC BY-NC-SA 4.0）：
+
+1. 个人非商业免费使用（Personal / Non-Commercial Use）
+   个人学习、研究、个人自媒体非商业创作等用途可自由免费使用。
+
+2. 修改与更新必须开源并署名出处（ShareAlike + Attribution）
+   任何基于本 Skill、视觉锚图、提示词规范或脚本进行的修改、二次开发、更新或再分发，
+   均必须：
+   - 明确署名原作者 `rch618` 并附带本仓库原始链接（https://github.com/rch618/editorial-light-style）；
+   - 标明所作修改；
+   - 以相同的 CC BY-NC-SA 4.0 协议公开开源发布，不得闭源垄断或附加额外限制。
+
+3. 商业使用必须单独获得许可（Commercial Licensing Required）
+   任何商业用途（包括但不限于：企业/工作室商业项目与客户交付、集成至付费产品/SaaS/插件、
+   商业课程/知识星球打包售卖、商业广告物料批量生产等）均不包含在 CC BY-NC-SA 4.0 免费授权范围内。
+   如需商业授权，请通过本仓库 GitHub Issues 或联系作者 `rch618` 获取书面商业许可。
+
+------------------------------------------------------------------------
+
+This project is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License (CC BY-NC-SA 4.0).
+
+- Personal & Non-Commercial Use: Permitted free of charge.
+- Attribution & ShareAlike: Any modifications, updates, forks, or derivative works
+  MUST credit `rch618` with a link to https://github.com/rch618/editorial-light-style
+  and MUST be distributed publicly under the same CC BY-NC-SA 4.0 license.
+- Commercial Use: NOT permitted under CC BY-NC-SA 4.0. Any commercial usage
+  (client deliverables, paid products/SaaS, paid courses, agency production, etc.)
+  requires an explicit commercial license from `rch618`.
