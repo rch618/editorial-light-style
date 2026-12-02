@@ -23,7 +23,18 @@ This guide defines how to transform **any single uploaded image** into our rich,
 
 ---
 
-## 2. Three Flexible Modes
+## 2. Universal Subject Translation Matrix（全题材适配指南 · v2.3）
+
+| Uploaded Subject Type | Special Editorial Rule |
+| --- | --- |
+| **Urban Street / Architecture / Interior** | Strip signs, cables, and brand logos; preserve spatial depth; place muted terracotta on one existing awning, curtain, brick, or furniture piece. |
+| **Portraits & People (Frontal or Action)** | Keep natural original facing posture (zero forced head-turns, zero pitch-black heads); unify skin, hair, and eyes into 3–4 matte dry-pastel planes with continuous paper grain. |
+| **Bright-White Flat-Lay / Overhead Food & Product** | **Dark-Ground Conversion + Appetizing Warm Guard**: Decisively transform bright white marble/studio tabletops into **deep matte slate petrol-teal (`#182830`/`#223843`)** so the mood stays cohesive across the whole style family — while keeping edible food (waffles, honey, pastries, berries, coffee) warm, golden-ivory, ochre, and muted terracotta (**never tint food green-blue!**). |
+| **Nature / Mountains / Ocean / Forests** | Preserve grand natural scale and water/snow reflections; sweep warm sunlit ivory beams across peaks or mist, cool shadows into deep petrol-teal, and place restrained terracotta on one organic element (cabin window frame, boat sail, autumn leaves, or ridge glow). |
+| **Pets & Animals** | Clean up cluttered backgrounds (remove background posters/faces/text); paint fur with soft tactile dry-pastel strokes and keep animal eyes calm and luminous (not hyper-glossy digital photo). |
+| **Retro Objects / Tech / Vehicles** | Wipe all dial numbers, magazine titles, cover faces, and brand markings completely blank; convert glossy leather/chrome into rich matte archival print surfaces catching raking ivory light. |
+
+## 3. Three Flexible Modes
 
 | Mode | Best For | Visual Behavior |
 | --- | --- | --- |

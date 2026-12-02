@@ -135,16 +135,17 @@ def build_prompt(
     if input_image is not None:
         if mode == "direct":
             mode_instruction = (
-                "Faithfully preserve Image 1's authentic architectural depth, rich environmental character, spatial structure, natural camera distance, and left-to-right composition "
-                "(do NOT strip the room or street down into a barren, empty flat box!). "
-                "Transform its rendering medium, directional chiaroscuro lighting, surface grain, and color palette completely into Image 2's refined New Yorker / Monocle editorial illustration aesthetic."
+                "Faithfully preserve Image 1's authentic spatial depth, rich subject character, natural framing scale, and composition "
+                "(do NOT strip an atmospheric scene down into a barren, empty flat box!). "
+                "Transform its rendering medium, directional chiaroscuro lighting, surface grain, and color palette completely into Image 2's refined New Yorker / Monocle archival editorial illustration aesthetic."
             )
             anchor_note = (
                 "Match and elevate its rich, gallery-grade painterly editorial texture: **heavy archival cotton-rag paper tooth & fine dry-lithograph tactile grain**, "
-                "rich subtle material differentiation (matte plaster, softly grained wood, woven drapery catching raking light), velvety volumetric warm sunlit ivory light shafts (`#F3EAD8` with gentle atmospheric dust falloff), "
-                "deep slate petrol-teal shadow architecture (`#182830`/`#223843`), and restrained muted terracotta-rust accents (`#C4553A`). "
+                "rich subtle material differentiation (matte plaster, softly grained wood, ceramic, woven fabric, fur, snow, or matte leather catching raking light), velvety volumetric warm sunlit ivory light shafts (`#F3EAD8` with gentle atmospheric falloff), "
+                "deep slate petrol-teal shadow surfaces (`#182830`/`#223843`), and restrained muted terracotta-rust accents (`#C4553A`). "
+                "**BRIGHT-GROUND / FLAT-LAY CONVERSION**: If Image 1 has a bright white background or white tabletop (such as overhead food, product flat-lays, or bright white rooms), decisively transform that bright neutral surface into deep matte slate petrol-teal (`#182830`/`#223843`) with dramatic raking warm ivory light beams so the image never looks like a pale washed-out photo filter — while keeping edible food warm, golden, ivory, ochre, and appetizing (NEVER tint food greenish-blue!). "
                 "**STRICT ANTI-LEAKAGE**: NEVER copy Image 2's curved ceiling arches, hanging dome lamp, auditorium steps, or artificial right-edge red wall into Image 1's scene — "
-                "apply the muted terracotta accent organically to ONE existing surface or object already present inside Image 1 (e.g. an awning, vase, armchair, drapery, or door frame)."
+                "apply the muted terracotta accent organically to ONE existing element inside Image 1 (e.g. an awning, drapery, pillow, window frame, radio casing, smokestack, berry accent, or wooden ledge)."
             )
         elif mode == "minimalist":
             mode_instruction = (
@@ -365,7 +366,7 @@ def main() -> int:
     if args.self_check:
         report = {
             "skill_root": str(SKILL_ROOT),
-            "version": "2.2.0",
+            "version": "2.3.0",
             "platform": platform.system(),
             "codex_exe": str(codex_exe) if codex_exe else None,
             "openai_api_key_set": bool(os.environ.get("OPENAI_API_KEY")),
