@@ -13,7 +13,7 @@ license: CC-BY-NC-SA-4.0
 metadata:
   author: rch618
   repository: https://github.com/rch618/editorial-light-style
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Editorial Light Style · 一图转「深青暖光纸纹杂志插画风」通用 Skill
@@ -22,7 +22,7 @@ Upload **any single image** (a photograph, portrait, street scene, workspace, pr
 
 - **Rich Yet Restrained（简约但不简单）**: Preserves the uploaded image's authentic architectural depth, framing scale, and atmospheric richness while stripping out visual clutter, signage, text, and brand logos — never flattening the scene into an empty cartoon box.
 - **Locked Palette & Dry-Paper Grain**: Deep slate petrol-teal shadows (`#182830` / `#223843`), sweeping warm sunlit ivory light shafts (`#F3EAD8`), and restrained muted terracotta accents (`#C4553A`) applied organically to existing elements in the photo, unified by fine tactile paper grain.
-- **Natural Human Posture (Zero Forced Head-Turns, Zero Black Blob Heads)**: Keeps any person's **natural original posture, scale, and facing direction** from the source photo, rendering them in the same painterly, soft-shadowed editorial illustration medium (never twisting front-facing subjects to face a wall, never painting faces solid black, never leaving raw photorealistic skin texture).
+- **Natural Human Posture & Cohesive Matte-Painted Faces (v2.2)**: Preserves any person's **natural original posture and facing direction** (never twisting heads backward, never painting black mannequin blobs), while deliberately painting skin, hair, and features in the **exact same simplified 3–4 plane matte dry-pastel / gouache brushwork** as the room — soft implied eyes/brows, zero photographic skin pores or glossy eye highlights, zero "photo face pasted onto an illustration" mismatch.
 - **Strictly Zero Text & Zero Brand Logos**: Wipes all street signs, UI overlays, watermarks, and laptop/device logos cleanly blank.
 
 ---

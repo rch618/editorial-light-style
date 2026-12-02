@@ -13,12 +13,13 @@ This guide defines how to transform **any single uploaded image** into our rich,
    - Unify the scene in **deep slate petrol-teal shadows (`#182830` / `#223843`)**, **warm sunlit ivory directional light beams (`#F3EAD8`)**, and **restrained muted terracotta-rust accents (`#C4553A`)** applied organically to existing surfaces or objects inside the uploaded photo (an awning, vase, armchair, door frame, or drapery).
    - Coat the entire artwork in consistent, fine **painterly dry-paper / lithograph grain**.
    - **Strict Anti-Leakage**: NEVER copy unrelated objects from `style_anchor_main.png` (such as curved ceiling arches, hanging dome lamps, auditorium steps, or an artificial right-edge red wall).
-3. **Natural Human Posture & Soft Chiaroscuro Editorial Rendering（绝不强行扭头！）**:
-   - **Always preserve the person's natural original facing direction and posture** from Image 1. NEVER awkwardly twist a front-facing or downward-looking person around to face the wall, and NEVER paint their head or hands solid pitch-black like a featureless shadow mannequin!
-   - Instead, render the person naturally in the **exact same refined painterly dry-paper editorial brush style** as the surroundings:
-     - Soften harsh photographic facial realism into tasteful, calm editorial brushwork (soft warm ivory rim light along hair/temple/shoulder + gentle cool slate-teal shadow subtly shading the eyes/cheek, simplified brow/glasses/beard shapes, zero hyper-sharp pores or photographic sheen).
-     - If the person is already facing away or photographed from the side/back, keep that natural angle.
-     - If the user wants no human presence at all, use `--no-person`.
+3. **Natural Human Posture & Cohesive Matte-Painted Faces（v2.2 人脸专项优化 · 不扭头、不黑头、不留照片级写实脸）**:
+   - **Always preserve natural orientation**: Keep the person's natural original facing direction and posture from Image 1 (never twist a frontal person to face the wall; never paint their head solid pitch-black).
+   - **Unify the face into the exact same matte dry-pastel / gouache illustration medium** as the architecture — eliminating the "photographic face pasted onto a painted room" mismatch:
+     - **3–4 calm matte tonal planes only**: Paint skin and hair as clean simplified color planes (warm sunlit ivory highlight + muted terracotta-ochre midtone + cool slate-teal shadow across the far cheek/eye socket), coated in the **same visible fine dry-paper grain** as the walls.
+     - **Economy of facial features**: Retain natural likeness rhythm (head contour, hair mass, glasses rim, beard/jawline silhouette, calm natural expression), while **simplifying eyes, eyelashes, and mouth into understated, soft painterly strokes/shadows** — strictly **zero photographic skin pores, zero glossy wet eye highlights, zero hyper-detailed hair strands**.
+     - **Chiaroscuro veil**: Use directional warm ivory rim light vs. gentle cool slate-teal half-shadow across the face so even direct front-facing portraits feel poetic, timeless, and completely free of AI uncanny valley.
+     - For extreme tight close-up selfies, add modest editorial breathing room (~15%–20% space around head and shoulders) so light shafts and environment frame the figure naturally without shrinking them to a tiny dot.
 
 ---
 

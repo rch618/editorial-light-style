@@ -140,8 +140,9 @@ def build_prompt(
                 "Transform its rendering medium, directional chiaroscuro lighting, surface grain, and color palette completely into Image 2's refined New Yorker / Monocle editorial illustration aesthetic."
             )
             anchor_note = (
-                "Match its exact painterly editorial illustration feel, tactile fine dry-paper grain, dramatic sweeping warm sunlit ivory light shafts, and cohesive three-color palette "
-                "(**deep slate petrol-teal `#182830`/`#223843` shadows, warm sunlit ivory `#F3EAD8` light beams, and restrained muted terracotta-rust `#C4553A` accents**). "
+                "Match and elevate its rich, gallery-grade painterly editorial texture: **heavy archival cotton-rag paper tooth & fine dry-lithograph tactile grain**, "
+                "rich subtle material differentiation (matte plaster, softly grained wood, woven drapery catching raking light), velvety volumetric warm sunlit ivory light shafts (`#F3EAD8` with gentle atmospheric dust falloff), "
+                "deep slate petrol-teal shadow architecture (`#182830`/`#223843`), and restrained muted terracotta-rust accents (`#C4553A`). "
                 "**STRICT ANTI-LEAKAGE**: NEVER copy Image 2's curved ceiling arches, hanging dome lamp, auditorium steps, or artificial right-edge red wall into Image 1's scene — "
                 "apply the muted terracotta accent organically to ONE existing surface or object already present inside Image 1 (e.g. an awning, vase, armchair, drapery, or door frame)."
             )
@@ -184,10 +185,13 @@ def build_prompt(
         )
     else:
         human_rule = (
-            "**NATURAL POSTURE · PAINTERLY EDITORIAL FACE INTEGRATION (STRICTLY NO FORCED HEAD-TURNS, NO BLACK BLOB HEADS)**: "
-            "Always preserve any person's **exact natural original posture, body orientation, and facing direction** from Image 1 — "
-            "**NEVER** awkwardly twist a front-facing or downward-looking person around to face the back wall, and **NEVER** paint their head or hands solid pitch-black like a featureless silhouette mannequin! "
-            "Instead, render the person seamlessly in the **same soft, refined painterly dry-paper editorial brush style** as the surrounding scene: let directional warm ivory light graze their hair, forehead, and clothing while gentle cool slate-teal chiaroscuro shadow softens facial details naturally (tasteful understated editorial illustration brushwork — calm, dignified, never sharp photorealistic skin texture or uncanny AI face)."
+            "**NATURAL POSTURE · COHESIVE MATTE-GOUACHE EDITORIAL FACES (NO FORCED HEAD-TURNS, NO BLACK BLOBS, NO PHOTOGRAPHIC FACES)**: "
+            "Always preserve every person's **exact natural original posture, body orientation, and facing direction** from Image 1 — "
+            "**NEVER** twist a front-facing person around to face a wall, and **NEVER** paint heads/hands solid pitch-black like mannequins! "
+            "At the same time, **NEVER leave a realistic photographic face pasted into a painted room**: unify every face, hair mass, and hand into the **exact same simplified matte gouache / dry-pastel editorial illustration brushwork and fine paper grain** as the walls — "
+            "sculpt skin with only 3–4 calm flat-ish matte tonal planes (warm sunlit ivory highlight, muted warm ochre-terracotta midtone, and cool slate-teal shadow softly veiling one side of the face/eyes), "
+            "keep natural hair mass and glasses/beard geometry, and **simplify eyes, brows, and lips into understated, quiet painterly shadow strokes** (strictly ZERO photographic skin pores, ZERO glossy wet eye catchlights, ZERO individual hyper-sharp hair strands, ZERO uncanny photographic realism). "
+            "If Image 1 is a very tight head-and-shoulders close-up, add ~15%–20% tasteful editorial headroom/side breathing room so the warm light shafts frame the portrait naturally."
         )
 
     if wide_expansion:
@@ -206,7 +210,7 @@ def build_prompt(
 ### Universal Hard Constraints:
 1. **STRICTLY ZERO TEXT & ZERO BRAND LOGOS**: Remove or omit ALL text, Chinese characters, English letters, numbers, UI overlays, signage, watermarks, and hardware brand marks (keep storefronts, signs, screens, paper, and laptop lids 100% blank).
 2. {human_rule}
-3. **LOCKED PALETTE, DIRECTIONAL LIGHT & DRY-PAPER GRAIN**: Deep slate petrol-teal shadows (`#182830` / `#223843`), warm sunlit ivory directional light shafts (`#F3EAD8`), and restrained muted terracotta accents (`#C4553A`), unified by continuous fine dry-paper editorial grain. No neon colors, no glossy 3D plastic, no raw snapshot look.
+3. **ELEVATED ARCHIVAL PRINT TEXTURE, PALETTE & VOLUMETRIC LIGHT**: Deep slate petrol-teal shadows (`#182830` / `#223843`), luminous warm sunlit ivory directional light shafts (`#F3EAD8` with soft atmospheric depth and subtle rim-light falloff across wood, fabric, and architecture), and restrained muted terracotta accents (`#C4553A`), unified edge-to-edge by refined **archival matte cotton-paper tooth and fine dry-lithograph grain** (rich tactile museum-print finish — zero muddy digital blur, zero cheap smooth airbrush gradients, zero glossy 3D plastic, zero raw snapshot look).
 4. **FRAMING & BADGE SAFE ZONE**: {safe_band} Keep the bottom-left corner calm dark slate-teal without clutter so platform overlays sit cleanly."""
 
     if not for_codex:
@@ -361,7 +365,7 @@ def main() -> int:
     if args.self_check:
         report = {
             "skill_root": str(SKILL_ROOT),
-            "version": "2.1.0",
+            "version": "2.2.0",
             "platform": platform.system(),
             "codex_exe": str(codex_exe) if codex_exe else None,
             "openai_api_key_set": bool(os.environ.get("OPENAI_API_KEY")),
